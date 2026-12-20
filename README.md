@@ -2,36 +2,44 @@
 
 English · [简体中文](README.zh-CN.md) · [Live gallery](https://stateform.vercel.app) · [Workflows](https://stateform.vercel.app/workflows) · [Design guide in Chinese](docs/design.md)
 
-An agent can spend ten seconds thinking, searching, or waiting for your approval. A spinner looks the same in all three cases. Stateform gives each activity a distinct rhythm, so you can tell what changed without looking away from your work.
+Stateform is a React collection of animated indicators for AI agents. Each style starts with one geometric rule. The same shape morphs continuously between 23 states.
 
-## The design language
+## The mathematics of changing shape
 
-**Shape tells you which agent you're watching. Motion tells you what it's doing.** Pick a shape and keep it throughout a task. In Iris, the blades turn around a steady center as the agent thinks. A search shifts the opening toward one side. When the agent compresses context, the blades close to a pinhole.
+How does a diamond become a circle, then a square?
 
-![Ten interpretations of thinking, from a grid of shifting tiles to drops of liquid](docs/assets/styles.png)
+In [Nest](https://stateform.vercel.app/styles/nest?state=memory), every outline is a superellipse. Set both radii to 1 and a single exponent determines the curve:
 
-All ten styles above show `thinking`. Each keeps a different part of its structure fixed. Hex holds every mirror in its grid. Orbit keeps each point on a path. Flux lets drops merge, but preserves the order of their centers.
+$$
+|x|^n + |y|^n = 1
+$$
 
-### A shared rhythm
+At $n = 1$, four straight edges form a diamond. As $n$ increases, the corners soften and the edges bow outward. At $n = 2$, the curve is a perfect circle. Increase $n$ further and the sides flatten again, forming a rounded square.
 
-Start in monochrome. Watch where an action begins, how it travels, and where it stops. The difference between a task in progress and a request for help often comes down to a pause.
+![Five Nest exponents: memory at 1.08, uploading at 1.45, idle at 2, paused at 3.6, and compacting at 5.6](docs/assets/nest.svg)
 
-| State | What to watch for |
+The diagram uses the [target exponents](registry/stateform/engine/fields.ts) for five states. Size and orientation stay fixed so you can see what the exponent does. In Nest, switch from Memory to Compacting. Switch to Idle before the corners finish forming. The curve starts rounding out from wherever you interrupted it. **The beauty of this transition is that one equation draws both endpoints and every frame in between.**
+
+## Ten styles, ten geometric rules
+
+All ten styles below show `thinking`. The same pulse travels across crystal facets, lifts a field of columns, or draws a thin neck between two drops.
+
+![Ten geometric interpretations of thinking in monochrome](docs/assets/styles.png)
+
+| Style | How the shape changes |
 | --- | --- |
-| `thinking` | Several regions rise and fall around a quiet center. |
-| `searching` | One bright focus sweeps ahead of a short trail. |
-| `tool-calling` | A signal travels out, waits at the far end, then returns. |
-| `approval` | The shape swells slowly and holds at the peak, waiting for you. |
-| `success` | A single wave opens outward and settles. |
-| `error` | The motion stops short, recovers, then recoils more gently. |
+| [Lattice](https://stateform.vercel.app/styles/lattice) | Each cell stays on a grid point. Reduce its corner radius and rotate it 45° to turn a dot into a diamond. |
+| [Prism](https://stateform.vercel.app/styles/prism) | Equilateral triangles tile a hexagon. Opposing facets brighten at slightly different rates, sending a glint across the surface. |
+| [Nest](https://stateform.vercel.app/styles/nest) | Nested superellipses share an exponent. The gaps expand and contract in sequence, carrying a ripple outward. |
+| [Mondrian](https://stateform.vercel.app/styles/mondrian) | Rows and columns trade shares of the available space while the outer frame stays fixed. |
+| [Hex](https://stateform.vercel.app/styles/hex) | Hexagonal mirrors form rings around a center. Each mirror grows in place and lingers in the light as it shrinks. |
+| [Isometric](https://stateform.vercel.app/styles/isometric) | Each column takes its height from the intensity at its base. A wave across a plane becomes a ridge in relief. |
+| [Signal](https://stateform.vercel.app/styles/signal) | Each column becomes one stroke. Its length follows the signal strength and its center follows the distribution of that signal. |
+| [Orbit](https://stateform.vercel.app/styles/orbit) | Each point follows an ellipse even as the axes tilt and change length. |
+| [Iris](https://stateform.vercel.app/styles/iris) | Neighboring blades share a dividing line. Move the edges inward and the central polygon closes to a pinhole. |
+| [Flux](https://stateform.vercel.app/styles/flux) | Each drop contributes a field that fades with distance. Trace one contour of the sum and two drops join as they approach. |
 
-To see how the styles relate, try `compacting` in three of them. Iris closes its aperture, Nest draws its shells inward, and Flux pulls its drops together. The same inward motion carries the meaning even when the shapes have nothing in common.
-
-### How it works
-
-[The motion engine](registry/stateform/engine/fields.ts) describes activity at a position and time. Each SVG renderer translates that activity into a physical change, such as the height of a column or the angle of a blade. [The clock](registry/stateform/engine/use-clock.ts) blends states, stops offscreen, and picks a still pose when the viewer prefers reduced motion.
-
-Stateform covers [23 agent states](registry/stateform/engine/types.ts) in React and TypeScript. It needs no animation library.
+[Switch the gallery to Compacting](https://stateform.vercel.app/?state=compacting). Iris narrows its aperture, Nest draws its shells inward, and Flux pulls its drops together. You can see the same inward gesture in monochrome. Stateform inherits the text color by default and uses React, TypeScript, and SVG without an animation library.
 
 ## Use in React
 

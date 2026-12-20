@@ -2,36 +2,44 @@
 
 [English](README.md) · 简体中文 · [在线预览](https://stateform.vercel.app) · [工作流演示](https://stateform.vercel.app/workflows) · [设计与扩展指南](docs/design.md)
 
-同样是等十秒，智能体可能正在思考、检索，也可能早就停下来等你确认。只看一个转圈的图标，很难知道自己该继续等，还是该接手。Stateform 用不同的动作节奏区分这些时刻。
+Stateform 是一套用几何变换表现 AI 智能体工作状态的 React 动效组件。每种风格从一条简单的几何规则出发，让同一个图形在 23 种状态之间连续变形。
 
-## 设计语言
+## 几何变换的数学之美
 
-**用形态认出智能体，用动作读懂它正在做什么。** 一次任务里，图标可以始终是同一个光圈。思考时，Iris 的叶片绕着稳定的中心起伏。开始检索，孔径偏向一侧。压缩上下文时，叶片向内合拢，只留一个光点。
+一个菱形，怎样变成圆，再变成方形？
 
-![十种风格都在表达思考，从变化的格点到相连的液滴](docs/assets/styles.png)
+在 [Nest](https://stateform.vercel.app/styles/nest?state=memory) 里，每一层轮廓都是一条超椭圆。把横轴和纵轴的半径都设为 1，曲线就由一个指数决定：
 
-图里的十种风格都在表达 `thinking`。仔细看，每种风格都有一处不变的结构。Hex 的镜面无论怎样开合，都留在各自的蜂巢格里。Orbit 的点始终沿轨道运行。Flux 的液滴可以连成一片，中心的排列次序却不会变。
+$$
+|x|^n + |y|^n = 1
+$$
 
-### 读懂动作的节奏
+当 $n = 1$ 时，四条直边围成菱形。随着 $n$ 增大，尖角逐渐变圆，直边向外鼓起。到 $n = 2$ 时，轮廓恰好是圆。继续增大 $n$，四边又慢慢变平，圆角方形浮现出来。
 
-试着先关掉颜色，只看动作从哪里开始、往哪里走、在哪里停。有时，多停半拍，就能区分智能体是在忙，还是在等你。
+![Nest 的五组实际指数：从记忆时的 1.08、上传时的 1.45，到待机时的 2、暂停时的 3.6 和压缩时的 5.6](docs/assets/nest.svg)
 
-| 状态 | 观察动作 |
+上图采用五个状态的[目标指数](registry/stateform/engine/fields.ts)，固定了大小和朝向。试着在 Nest 里从记忆（Memory）切到压缩（Compacting），趁轮廓还没变方时切回待机（Idle）。曲线会从当下的弧度接着变圆。**这种连续变化的美，在于起点、终点和中途的每一帧，都能用同一个方程画出来。**
+
+## 十种风格，十条几何规则
+
+下图里，十种风格都在表达「思考」。换一条几何规则，同样的起伏可以变成晶面上的明暗、柱体的高低，或液滴之间忽隐忽现的细颈。
+
+![十种风格在思考状态下的单色对照](docs/assets/styles.png)
+
+| 风格 | 图形怎样变化 |
 | --- | --- |
-| 思考 `thinking` | 多处同时起伏，中心比外围安静。 |
-| 检索 `searching` | 一个明确的亮点扫过，身后留下一小段余光。 |
-| 调用工具 `tool-calling` | 信号送到另一端，停一下，再沿原路返回。 |
-| 等待确认 `approval` | 形态缓慢舒展，在最高处停留，等你回应。 |
-| 成功 `success` | 从中心向外舒展一次，随后停稳。 |
-| 出错 `error` | 急停，短暂恢复，再轻轻回缩一次。 |
+| [Lattice](https://stateform.vercel.app/styles/lattice) | 格点固定。改变每个单元的圆角半径，再旋转 45°，圆点就能过渡为菱形。 |
+| [Prism](https://stateform.vercel.app/styles/prism) | 等边三角形拼成六边形。朝向相反的切面以不同速度亮起，光便掠过晶面。 |
+| [Nest](https://stateform.vercel.app/styles/nest) | 层层超椭圆共用一个指数，层间距依次收放，涟漪沿轮廓向外传递。 |
+| [Mondrian](https://stateform.vercel.app/styles/mondrian) | 外框大小不变。每一行、每一列按比例重新分配空间，彼此让出位置。 |
+| [Hex](https://stateform.vercel.app/styles/hex) | 六边形绕中心逐圈排列。镜面原地缩放，收小时亮度稍晚退去。 |
+| [Isometric](https://stateform.vercel.app/styles/isometric) | 把平面上每一点的强度映射为柱高，起伏的波面便有了立体的轮廓。 |
+| [Signal](https://stateform.vercel.app/styles/signal) | 把每一列压成一条竖线。强度决定线的长短，重心决定它上下移动的方向。 |
+| [Orbit](https://stateform.vercel.app/styles/orbit) | 椭圆轨道一边倾斜，一边伸缩。即使轨道在变，每颗点仍沿自己的曲线运行。 |
+| [Iris](https://stateform.vercel.app/styles/iris) | 相邻叶片共用一条分界线。各条边向内推移，中央的多边形就收成一个光点。 |
+| [Flux](https://stateform.vercel.app/styles/flux) | 叠加每颗液滴向外衰减的影响，沿同一个数值描出等值线。两滴靠近时，轮廓自然连成一片。 |
 
-再试着固定状态，切换风格。压缩上下文时，Iris 收小孔径，Nest 把层层外壳拉向中心，Flux 的液滴聚到一起。即使形状完全不同，你依然能从向内收紧的动作里认出 `compacting`。
-
-### 同一套节奏如何驱动十种形态
-
-[动效引擎](registry/stateform/engine/fields.ts)描述某个时刻、某个位置有多活跃。SVG 渲染器把活跃程度转成具体的变化，例如柱体抬起的高度，或叶片转过的角度。[共享时钟](registry/stateform/engine/use-clock.ts)负责衔接前后两个状态。图标离开视口后停止更新；系统开启“减少动态效果”时，每种状态都有对应的静态姿态。
-
-Stateform 用 React 和 TypeScript 实现了 [23 种智能体状态](registry/stateform/engine/types.ts)，不依赖额外的动画库。
+在[画廊里切到「压缩」](https://stateform.vercel.app/?state=compacting)，可以同时看到 Iris 收小孔径、Nest 收紧层距、Flux 聚拢液滴。把颜色拿掉，向内收拢的动作依然清楚。Stateform 默认继承文字颜色，用 React、TypeScript 和 SVG 绘制，无需额外的动画库。
 
 ## 在 React 中使用
 
