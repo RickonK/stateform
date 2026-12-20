@@ -1,0 +1,165 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "stateform",
+  "homepage": "https://github.com/RickonK/stateform",
+  "items": [
+    {
+      "name": "stateform",
+      "type": "registry:component",
+      "title": "Stateform (All 10 Geometries)",
+      "description": "Zero-dependency, rule-based morphing AI agent state animation engine with 23 canonical states and 10 geometries (Lattice, Prism, Nest, Mondrian, Hex, Isometric, Signal, Orbit, Iris, Flux).",
+      "files": [
+        { "path": "registry/stateform/engine/types.ts", "type": "registry:lib", "target": "components/stateform/engine/types.ts" },
+        { "path": "registry/stateform/engine/math.ts", "type": "registry:lib", "target": "components/stateform/engine/math.ts" },
+        { "path": "registry/stateform/engine/fields.ts", "type": "registry:lib", "target": "components/stateform/engine/fields.ts" },
+        { "path": "registry/stateform/engine/use-clock.ts", "type": "registry:lib", "target": "components/stateform/engine/use-clock.ts" },
+        { "path": "registry/stateform/renderers/lattice.tsx", "type": "registry:component", "target": "components/stateform/renderers/lattice.tsx" },
+        { "path": "registry/stateform/renderers/prism.tsx", "type": "registry:component", "target": "components/stateform/renderers/prism.tsx" },
+        { "path": "registry/stateform/renderers/nest.tsx", "type": "registry:component", "target": "components/stateform/renderers/nest.tsx" },
+        { "path": "registry/stateform/renderers/mondrian.tsx", "type": "registry:component", "target": "components/stateform/renderers/mondrian.tsx" },
+        { "path": "registry/stateform/renderers/hex.tsx", "type": "registry:component", "target": "components/stateform/renderers/hex.tsx" },
+        { "path": "registry/stateform/renderers/isometric.tsx", "type": "registry:component", "target": "components/stateform/renderers/isometric.tsx" },
+        { "path": "registry/stateform/renderers/signal.tsx", "type": "registry:component", "target": "components/stateform/renderers/signal.tsx" },
+        { "path": "registry/stateform/renderers/orbit.tsx", "type": "registry:component", "target": "components/stateform/renderers/orbit.tsx" },
+        { "path": "registry/stateform/engine/rotation.ts", "type": "registry:lib", "target": "components/stateform/engine/rotation.ts" },
+        { "path": "registry/stateform/renderers/iris.tsx", "type": "registry:component", "target": "components/stateform/renderers/iris.tsx" },
+        { "path": "registry/stateform/renderers/flux.tsx", "type": "registry:component", "target": "components/stateform/renderers/flux.tsx" },
+        { "path": "registry/stateform/stateform.tsx", "type": "registry:component", "target": "components/stateform/stateform.tsx" },
+        { "path": "registry/stateform/stateform-badge.tsx", "type": "registry:component", "target": "components/stateform/stateform-badge.tsx" },
+        { "path": "registry/stateform/index.ts", "type": "registry:lib", "target": "components/stateform/index.ts" }
+      ]
+    },
+    {
+      "name": "stateform-lattice",
+      "type": "registry:component",
+      "title": "Stateform Lattice",
+      "description": "Orthogonal morphing squircle lattice renderer (circle, square, 45° diamond) driven by the 23-state mathematical field engine.",
+      "files": [
+        { "path": "registry/stateform/engine/types.ts", "type": "registry:lib", "target": "components/stateform/engine/types.ts" },
+        { "path": "registry/stateform/engine/math.ts", "type": "registry:lib", "target": "components/stateform/engine/math.ts" },
+        { "path": "registry/stateform/engine/fields.ts", "type": "registry:lib", "target": "components/stateform/engine/fields.ts" },
+        { "path": "registry/stateform/engine/use-clock.ts", "type": "registry:lib", "target": "components/stateform/engine/use-clock.ts" },
+        { "path": "registry/stateform/renderers/lattice.tsx", "type": "registry:component", "target": "components/stateform/renderers/lattice.tsx" }
+      ]
+    },
+    {
+      "name": "stateform-prism",
+      "type": "registry:component",
+      "title": "Stateform Prism",
+      "description": "24-facet equilateral triangular hexagonal prism renderer driven by the 23-state mathematical field engine.",
+      "files": [
+        { "path": "registry/stateform/engine/types.ts", "type": "registry:lib", "target": "components/stateform/engine/types.ts" },
+        { "path": "registry/stateform/engine/math.ts", "type": "registry:lib", "target": "components/stateform/engine/math.ts" },
+        { "path": "registry/stateform/engine/fields.ts", "type": "registry:lib", "target": "components/stateform/engine/fields.ts" },
+        { "path": "registry/stateform/engine/use-clock.ts", "type": "registry:lib", "target": "components/stateform/engine/use-clock.ts" },
+        { "path": "registry/stateform/renderers/prism.tsx", "type": "registry:component", "target": "components/stateform/renderers/prism.tsx" }
+      ]
+    },
+    {
+      "name": "stateform-nest",
+      "type": "registry:component",
+      "title": "Stateform Nest",
+      "description": "Unbroken concentric Lamé superellipse shells morphing seamlessly between diamond (L1), circle (L2), and square (L∞).",
+      "files": [
+        { "path": "registry/stateform/engine/types.ts", "type": "registry:lib", "target": "components/stateform/engine/types.ts" },
+        { "path": "registry/stateform/engine/math.ts", "type": "registry:lib", "target": "components/stateform/engine/math.ts" },
+        { "path": "registry/stateform/engine/fields.ts", "type": "registry:lib", "target": "components/stateform/engine/fields.ts" },
+        { "path": "registry/stateform/engine/use-clock.ts", "type": "registry:lib", "target": "components/stateform/engine/use-clock.ts" },
+        { "path": "registry/stateform/renderers/nest.tsx", "type": "registry:component", "target": "components/stateform/renderers/nest.tsx" }
+      ]
+    },
+    {
+      "name": "stateform-mondrian",
+      "type": "registry:component",
+      "title": "Stateform Mondrian",
+      "description": "Area-conserving dynamic proportion subdivision grid driven by marginal field energy.",
+      "files": [
+        { "path": "registry/stateform/engine/types.ts", "type": "registry:lib", "target": "components/stateform/engine/types.ts" },
+        { "path": "registry/stateform/engine/math.ts", "type": "registry:lib", "target": "components/stateform/engine/math.ts" },
+        { "path": "registry/stateform/engine/fields.ts", "type": "registry:lib", "target": "components/stateform/engine/fields.ts" },
+        { "path": "registry/stateform/engine/use-clock.ts", "type": "registry:lib", "target": "components/stateform/engine/use-clock.ts" },
+        { "path": "registry/stateform/renderers/mondrian.tsx", "type": "registry:component", "target": "components/stateform/renderers/mondrian.tsx" }
+      ]
+    },
+    {
+      "name": "stateform-hex",
+      "type": "registry:component",
+      "title": "Stateform Hex",
+      "description": "Hexagonal closest-packing mirror array (7 / 19 / 37 cells) inspired by optical telescope mirrors.",
+      "files": [
+        { "path": "registry/stateform/engine/types.ts", "type": "registry:lib", "target": "components/stateform/engine/types.ts" },
+        { "path": "registry/stateform/engine/math.ts", "type": "registry:lib", "target": "components/stateform/engine/math.ts" },
+        { "path": "registry/stateform/engine/fields.ts", "type": "registry:lib", "target": "components/stateform/engine/fields.ts" },
+        { "path": "registry/stateform/engine/use-clock.ts", "type": "registry:lib", "target": "components/stateform/engine/use-clock.ts" },
+        { "path": "registry/stateform/renderers/hex.tsx", "type": "registry:component", "target": "components/stateform/renderers/hex.tsx" }
+      ]
+    },
+    {
+      "name": "stateform-isometric",
+      "type": "registry:component",
+      "title": "Stateform Isometric",
+      "description": "Pure SVG 2.5D isometric architectural pillars with zero WebGL dependencies.",
+      "files": [
+        { "path": "registry/stateform/engine/types.ts", "type": "registry:lib", "target": "components/stateform/engine/types.ts" },
+        { "path": "registry/stateform/engine/math.ts", "type": "registry:lib", "target": "components/stateform/engine/math.ts" },
+        { "path": "registry/stateform/engine/fields.ts", "type": "registry:lib", "target": "components/stateform/engine/fields.ts" },
+        { "path": "registry/stateform/engine/use-clock.ts", "type": "registry:lib", "target": "components/stateform/engine/use-clock.ts" },
+        { "path": "registry/stateform/renderers/isometric.tsx", "type": "registry:component", "target": "components/stateform/renderers/isometric.tsx" }
+      ]
+    },
+    {
+      "name": "stateform-signal",
+      "type": "registry:component",
+      "title": "Stateform Signal",
+      "description": "Vertical strokes trace the changing shape of a signal.",
+      "files": [
+        { "path": "registry/stateform/engine/types.ts", "type": "registry:lib", "target": "components/stateform/engine/types.ts" },
+        { "path": "registry/stateform/engine/math.ts", "type": "registry:lib", "target": "components/stateform/engine/math.ts" },
+        { "path": "registry/stateform/engine/fields.ts", "type": "registry:lib", "target": "components/stateform/engine/fields.ts" },
+        { "path": "registry/stateform/engine/use-clock.ts", "type": "registry:lib", "target": "components/stateform/engine/use-clock.ts" },
+        { "path": "registry/stateform/renderers/signal.tsx", "type": "registry:component", "target": "components/stateform/renderers/signal.tsx" }
+      ]
+    },
+    {
+      "name": "stateform-orbit",
+      "type": "registry:component",
+      "title": "Stateform Orbit",
+      "description": "Points travel along tilted orbits that expand and contract around a core.",
+      "files": [
+        { "path": "registry/stateform/engine/types.ts", "type": "registry:lib", "target": "components/stateform/engine/types.ts" },
+        { "path": "registry/stateform/engine/math.ts", "type": "registry:lib", "target": "components/stateform/engine/math.ts" },
+        { "path": "registry/stateform/engine/fields.ts", "type": "registry:lib", "target": "components/stateform/engine/fields.ts" },
+        { "path": "registry/stateform/engine/use-clock.ts", "type": "registry:lib", "target": "components/stateform/engine/use-clock.ts" },
+        { "path": "registry/stateform/renderers/orbit.tsx", "type": "registry:component", "target": "components/stateform/renderers/orbit.tsx" }
+      ]
+    },
+    {
+      "name": "stateform-iris",
+      "type": "registry:component",
+      "title": "Stateform Iris",
+      "description": "Interlocking aperture blades pivot around a ring, dilating, rippling and locking around a central void.",
+      "files": [
+        { "path": "registry/stateform/engine/types.ts", "type": "registry:lib", "target": "components/stateform/engine/types.ts" },
+        { "path": "registry/stateform/engine/math.ts", "type": "registry:lib", "target": "components/stateform/engine/math.ts" },
+        { "path": "registry/stateform/engine/fields.ts", "type": "registry:lib", "target": "components/stateform/engine/fields.ts" },
+        { "path": "registry/stateform/engine/use-clock.ts", "type": "registry:lib", "target": "components/stateform/engine/use-clock.ts" },
+        { "path": "registry/stateform/engine/rotation.ts", "type": "registry:lib", "target": "components/stateform/engine/rotation.ts" },
+        { "path": "registry/stateform/renderers/iris.tsx", "type": "registry:component", "target": "components/stateform/renderers/iris.tsx" }
+      ]
+    },
+    {
+      "name": "stateform-flux",
+      "type": "registry:component",
+      "title": "Stateform Flux",
+      "description": "Liquid drops draw together, merge and drift apart.",
+      "files": [
+        { "path": "registry/stateform/engine/types.ts", "type": "registry:lib", "target": "components/stateform/engine/types.ts" },
+        { "path": "registry/stateform/engine/math.ts", "type": "registry:lib", "target": "components/stateform/engine/math.ts" },
+        { "path": "registry/stateform/engine/fields.ts", "type": "registry:lib", "target": "components/stateform/engine/fields.ts" },
+        { "path": "registry/stateform/engine/use-clock.ts", "type": "registry:lib", "target": "components/stateform/engine/use-clock.ts" },
+        { "path": "registry/stateform/engine/rotation.ts", "type": "registry:lib", "target": "components/stateform/engine/rotation.ts" },
+        { "path": "registry/stateform/renderers/flux.tsx", "type": "registry:component", "target": "components/stateform/renderers/flux.tsx" }
+      ]
+    }
+  ]
+}
