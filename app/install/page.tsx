@@ -8,8 +8,7 @@ export default function InstallPage() {
       <div className="page-heading">
         <h1>Install stateform</h1>
         <p className="description">
-          Run the command in your React TypeScript project after shadcn init. Keep this site
-          running and accessible from your terminal until installation finishes.
+          Pick a style and run the command in your React TypeScript project after shadcn init.
         </p>
       </div>
       <InstallDocs />

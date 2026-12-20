@@ -23,7 +23,10 @@ function install(item, example) {
   for (const file of bundle.files) {
     assert.ok(file.content === readFileSync(file.path, "utf8"), `Rebuild ${item}: stale ${file.path}`);
   }
-  execFileSync("shadcn", ["add", json, "--yes"], { cwd, stdio: "inherit" });
+  const source = process.env.STATEFORM_REGISTRY_URL
+    ? new URL(`${item}.json`, process.env.STATEFORM_REGISTRY_URL).href
+    : json;
+  execFileSync("shadcn", ["add", source, "--yes"], { cwd, stdio: "inherit" });
   writeFileSync(join(cwd, "example.tsx"), example);
   execFileSync(process.execPath, [
     require.resolve("typescript/bin/tsc"), "--noEmit", "false", "--outDir", "dist",

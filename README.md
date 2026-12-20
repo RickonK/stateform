@@ -1,121 +1,58 @@
 # Stateform
 
-English · [简体中文](README.zh-CN.md)
+English · [简体中文](README.zh-CN.md) · [Design guide in Chinese](docs/design.md)
 
-React SVG indicators for 23 AI agent states. Choose one of 10 styles, then change `state` as your agent works. The renderers share a motion clock and need no animation library.
+An agent can spend ten seconds thinking, searching, or waiting for your approval. A spinner looks the same in all three cases. Stateform gives each activity a distinct rhythm, so you can tell what changed without looking away from your work.
 
-![Ten Stateform styles showing the thinking state](docs/assets/styles.png)
+## The design language
 
-## Install
+**Shape tells you which agent you're watching. Motion tells you what it's doing.** Pick a shape and keep it throughout a task. In Iris, the blades turn around a steady center as the agent thinks. A search shifts the opening toward one side. When the agent compresses context, the blades close to a pinhole.
 
-Run the commands in **your React TypeScript app**, not in the Stateform repository. If the app has no `components.json`, run `npx shadcn@latest init` first. The examples assume `@/` points to your project root or `src/`.
+![Ten interpretations of thinking, from a grid of shifting tiles to drops of liquid](docs/assets/styles.png)
 
-Download one JSON file from [public/r](public/r) into your app's root. Use the **Download raw file** button on GitHub. You need repository access if the repository is private. The JSON contains the source files, so you don't need to run a server.
+All ten styles above show `thinking`. Each keeps a different part of its structure fixed. Hex holds every mirror in its grid. Orbit keeps each point on a path. Flux lets drops merge, but preserves the order of their centers.
 
-### All styles
+### A shared rhythm
 
-Choose [stateform.json](public/r/stateform.json) to switch styles with `variant` or use a text badge.
+Start in monochrome. Watch where an action begins, how it travels, and where it stops. The difference between a task in progress and a request for help often comes down to a pause.
 
-```sh
-npx shadcn@latest add ./stateform.json
-```
-
-```tsx
-import { Stateform, StateformBadge } from "@/components/stateform";
-
-export function AgentStatus() {
-	return (
-		<>
-			<Stateform state="thinking" variant="iris" size={32} />
-			<StateformBadge state="searching" variant="orbit" label="Searching files" />
-		</>
-	);
-}
-```
-
-### One style
-
-Choose a file from the table. For example, install [stateform-iris.json](public/r/stateform-iris.json) to get Iris and its engine files only.
-
-```sh
-npx shadcn@latest add ./stateform-iris.json
-```
-
-```tsx
-import { StateformIris } from "@/components/stateform/renderers/iris";
-
-export function AgentStatus() {
-	return <StateformIris state="thinking" size={32} />;
-}
-```
-
-For another style, replace `iris` in the file name and import path. Use the named export in the same row. A single style does **not** install `@/components/stateform/index.ts`, `Stateform`, or `StateformBadge`.
-
-| Style ID | Registry file | Named export |
-| --- | --- | --- |
-| `lattice` | [stateform-lattice.json](public/r/stateform-lattice.json) | `StateformLattice` |
-| `prism` | [stateform-prism.json](public/r/stateform-prism.json) | `StateformPrism` |
-| `nest` | [stateform-nest.json](public/r/stateform-nest.json) | `StateformNest` |
-| `mondrian` | [stateform-mondrian.json](public/r/stateform-mondrian.json) | `StateformMondrian` |
-| `hex` | [stateform-hex.json](public/r/stateform-hex.json) | `StateformHex` |
-| `isometric` | [stateform-isometric.json](public/r/stateform-isometric.json) | `StateformIsometric` |
-| `signal` | [stateform-signal.json](public/r/stateform-signal.json) | `StateformSignal` |
-| `orbit` | [stateform-orbit.json](public/r/stateform-orbit.json) | `StateformOrbit` |
-| `iris` | [stateform-iris.json](public/r/stateform-iris.json) | `StateformIris` |
-| `flux` | [stateform-flux.json](public/r/stateform-flux.json) | `StateformFlux` |
-
-The CLI copies editable files into `components/stateform/` or `src/components/stateform/`. You can delete the downloaded JSON afterward. Styles share engine files. Review any local edits before accepting an overwrite.
-
-### Install from the gallery
-
-To preview the animations first, [run the gallery](#development). Open `/install` and choose a style and package manager. Run the copied command in your app while the gallery is running. For example, if the gallery runs on port 3000, choose **one** command:
-
-```sh
-npx shadcn@latest add http://localhost:3000/r/stateform-iris.json
-pnpm dlx shadcn@latest add http://localhost:3000/r/stateform-iris.json
-bunx --bun shadcn@latest add http://localhost:3000/r/stateform-iris.json
-```
-
-Use the address your terminal can reach. If the URL returns a sign-in page or HTML instead of JSON, use the local file method.
-
-## Component options
-
-Only `state` is required. Pass a state from the table to any renderer. `Stateform` and `StateformBadge` also accept [aliases](registry/stateform/engine/types.ts), such as `reasoning` for `thinking` and `done` for `success`.
-
-| Activity | States |
+| State | What to watch for |
 | --- | --- |
-| Presence and input | `idle`, `listening`, `uploading`, `paused` |
-| Context and memory | `reading`, `memory`, `compacting` |
-| Reasoning | `thinking`, `planning`, `verifying` |
-| Retrieval | `searching`, `browsing` |
-| Execution | `streaming`, `coding`, `executing`, `tool-calling`, `delegating` |
-| Human input | `approval`, `asking` |
-| Outcome | `success`, `warning`, `error`, `cancelled` |
+| `thinking` | Several regions rise and fall around a quiet center. |
+| `searching` | One bright focus sweeps ahead of a short trail. |
+| `tool-calling` | A signal travels out, waits at the far end, then returns. |
+| `approval` | The shape swells slowly and holds at the peak, waiting for you. |
+| `success` | A single wave opens outward and settles. |
+| `error` | The motion stops short, recovers, then recoils more gently. |
 
-- Set `size` in pixels or CSS units. `Stateform` defaults to 32 pixels and `variant="lattice"`. The badge uses `iconSize` instead and defaults to 18 pixels. Its pill styling uses Tailwind CSS.
-- Use `color` to override `currentColor`. The full package supports `tone="semantic"` for state colors. Set `aria-label` on `Stateform` or `ariaLabel` on a single renderer.
-- Adjust `speed`, `damping`, `weight`, `contrast`, and `intensity`. Each style has its own [density options](registry/stateform/engine/fields.ts).
-- Set `paused` to freeze the current frame. Use `state="paused"` to show that the agent paused. Offscreen indicators stop updating. Reduced motion shows a static pose.
+To see how the styles relate, try `compacting` in three of them. Iris closes its aperture, Nest draws its shells inward, and Flux pulls its drops together. The same inward motion carries the meaning even when the shapes have nothing in common.
+
+### How it works
+
+[The motion engine](registry/stateform/engine/fields.ts) describes activity at a position and time. Each SVG renderer translates that activity into a physical change, such as the height of a column or the angle of a blade. [The clock](registry/stateform/engine/use-clock.ts) blends states, stops offscreen, and picks a still pose when the viewer prefers reduced motion.
+
+Stateform covers [23 agent states](registry/stateform/engine/types.ts) in React and TypeScript. It needs no animation library.
+
+## Use in React
+
+In a project initialized with shadcn, install all ten styles:
+
+```sh
+npx shadcn@latest add https://raw.githubusercontent.com/RickonK/stateform/main/public/r/stateform.json
+```
+
+```tsx
+import { Stateform } from "@/components/stateform";
+
+export function AgentStatus() {
+	return <Stateform variant="iris" state="searching" size={32} />;
+}
+```
+
+For one style, replace `stateform.json` with [its registry file](public/r), such as `stateform-iris.json`. Import `StateformIris` from `@/components/stateform/renderers/iris` and omit `variant`.
 
 ## Development
 
-With Node.js 22 or newer and npm, run these commands in the cloned **Stateform repository**:
+Run `npm ci` and `npm run dev`. Compare styles at `/`, follow a task at `/workflows`, or copy individual examples at `/install`.
 
-```sh
-npm ci
-npm run dev
-```
-
-Open the address printed by Next.js. Browse styles at `/`, try state sequences at `/workflows`, or copy commands at `/install`.
-
-Edit [registry/stateform](registry/stateform) and [registry.json](registry.json), then regenerate `public/r/` and run the checks:
-
-```sh
-npm run registry:build
-npm run test:install
-npm run test:motion
-npm run typecheck
-npm run build
-```
-
-`test:install` runs the shadcn CLI in temporary projects, compiles the installed examples, and renders each style in every state. It removes the projects when it finishes. See the [design guide in Chinese](docs/design.md) for keyframes and instructions for adding a style.
+After editing [the source](registry/stateform), run `npm run registry:build`, then `npm run test:install` and `npm run test:motion`. The install check also accepts a hosted registry directory via `STATEFORM_REGISTRY_URL`, including the trailing slash.
