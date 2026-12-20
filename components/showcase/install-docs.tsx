@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { CopyButton } from "./controls";
-import { rendererExample, useInstallCommand } from "./installation";
+import { rendererExample, installCommandFor } from "./installation";
 import {
   STATEFORM_VARIANTS,
   STATEFORM_VARIANT_METADATA,
@@ -97,7 +97,7 @@ export function sample(state: StateformState, u: number, v: number, t: number) {
 export function InstallDocs() {
   const [runner, setRunner] = useState<(typeof PM_RUNNERS)[number]>(PM_RUNNERS[0]);
   const [target, setTarget] = useState<"all" | StateformVariant>("all");
-  const command = useInstallCommand(target, runner.prefix);
+  const command = installCommandFor(target, runner.prefix);
   const example = target === "all" ? EXAMPLE : rendererExample(target);
 
   return (

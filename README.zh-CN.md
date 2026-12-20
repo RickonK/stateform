@@ -1,6 +1,6 @@
 # Stateform
 
-[English](README.md) · 简体中文 · [设计与扩展指南](docs/design.md)
+[English](README.md) · 简体中文 · [在线预览](https://stateform.vercel.app) · [工作流演示](https://stateform.vercel.app/workflows) · [设计与扩展指南](docs/design.md)
 
 同样是等十秒，智能体可能正在思考、检索，也可能早就停下来等你确认。只看一个转圈的图标，很难知道自己该继续等，还是该接手。Stateform 用不同的动作节奏区分这些时刻。
 
@@ -38,7 +38,7 @@ Stateform 用 React 和 TypeScript 实现了 [23 种智能体状态](registry/st
 在已初始化 shadcn 的项目中，一条命令安装全部风格：
 
 ```sh
-npx shadcn@latest add https://raw.githubusercontent.com/RickonK/stateform/main/public/r/stateform.json
+npx shadcn@latest add https://stateform.vercel.app/r/stateform.json
 ```
 
 ```tsx
@@ -49,7 +49,7 @@ export function AgentStatus() {
 }
 ```
 
-只装一种风格时，把 `stateform.json` 换成[对应的文件名](public/r)，例如 `stateform-iris.json`。从 `@/components/stateform/renderers/iris` 导入 `StateformIris`，省略 `variant`。
+只需一种风格？在[安装页](https://stateform.vercel.app/install)选择风格，复制对应的命令和 React 示例。
 
 ## 本地开发
 

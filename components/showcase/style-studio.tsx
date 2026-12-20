@@ -16,7 +16,7 @@ import {
 import { CopyButton, Playback, usePreviewState } from "./controls";
 import { Customize, defaults } from "./customize";
 import { previewPath } from "./selection";
-import { rendererExample, useInstallCommand } from "./installation";
+import { rendererExample, installCommandFor } from "./installation";
 
 const DESCRIPTIONS = {
   lattice: "A grid of dots that shift between circles, squares and diamonds.",
@@ -74,7 +74,7 @@ export function StyleStudio({ variant }: { variant: StateformVariant }) {
   } satisfies StateformProps;
 
   const code = componentCode(props);
-  const installCommand = useInstallCommand(variant);
+  const installCommand = installCommandFor(variant);
 
   useEffect(() => {
     if (!cycle || paused) return;

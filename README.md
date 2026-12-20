@@ -1,6 +1,6 @@
 # Stateform
 
-English · [简体中文](README.zh-CN.md) · [Design guide in Chinese](docs/design.md)
+English · [简体中文](README.zh-CN.md) · [Live gallery](https://stateform.vercel.app) · [Workflows](https://stateform.vercel.app/workflows) · [Design guide in Chinese](docs/design.md)
 
 An agent can spend ten seconds thinking, searching, or waiting for your approval. A spinner looks the same in all three cases. Stateform gives each activity a distinct rhythm, so you can tell what changed without looking away from your work.
 
@@ -38,7 +38,7 @@ Stateform covers [23 agent states](registry/stateform/engine/types.ts) in React 
 In a project initialized with shadcn, install all ten styles:
 
 ```sh
-npx shadcn@latest add https://raw.githubusercontent.com/RickonK/stateform/main/public/r/stateform.json
+npx shadcn@latest add https://stateform.vercel.app/r/stateform.json
 ```
 
 ```tsx
@@ -49,7 +49,7 @@ export function AgentStatus() {
 }
 ```
 
-For one style, replace `stateform.json` with [its registry file](public/r), such as `stateform-iris.json`. Import `StateformIris` from `@/components/stateform/renderers/iris` and omit `variant`.
+For a single style, [choose a renderer](https://stateform.vercel.app/install) and copy its install command and React example.
 
 ## Development
 

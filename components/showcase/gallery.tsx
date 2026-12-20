@@ -13,7 +13,7 @@ import {
 } from "@/registry/stateform";
 import { Playback, usePreviewState } from "./controls";
 import { previewPath } from "./selection";
-import { useInstallCommand } from "./installation";
+import { installCommandFor } from "./installation";
 
 const SWATCHES = [
   { name: "Mono", tone: "mono" as const, color: undefined, preview: "currentColor" },
@@ -38,7 +38,7 @@ const dwellMs: Partial<Record<StateformState, number>> = {
 };
 
 export function Gallery() {
-  const installCommand = useInstallCommand("all");
+  const installCommand = installCommandFor("all");
   const [state, selectState] = usePreviewState();
   const [paused, setPaused] = useState(false);
   const [cycle, setCycle] = useState(false);
