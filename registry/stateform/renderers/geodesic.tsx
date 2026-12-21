@@ -10,8 +10,23 @@ import {
 } from "../engine/fields";
 import { clamp, damp, smoothstep } from "../engine/math";
 import { useRotation } from "../engine/rotation";
-import type { StateformRendererProps } from "../engine/types";
+import type { StateformRendererProps, StateformState } from "../engine/types";
 import { useStateformClock } from "../engine/use-clock";
+
+// Velocity-integrated pitch rates (around X axis) so the polyhedron tumbles
+// vertically across Y as well as spinning horizontally, without angle jumps.
+const PITCH_RATES: Partial<Record<StateformState, number>> = {
+  thinking: 0.68,
+  searching: 0.56,
+  reading: 0.84,
+  uploading: -0.92,
+  executing: 0.48,
+  verifying: 0.42,
+  delegating: 0.36,
+  browsing: 0.28,
+  planning: 0.22,
+  coding: 0.16,
+};
 
 type Vec3 = [number, number, number];
 
@@ -328,6 +343,7 @@ export function StateformGeodesic({
   const gradId = useId();
   const bezelRef = useRef<SVGCircleElement>(null);
   const rotate = useRotation(state, damping, 0.72);
+  const pitchRotor = useRef({ angle: 0, velocity: 0 });
 
   const faces = useMemo(() => buildPolyhedron(tier), [tier]);
   const count = faces.length;
@@ -396,7 +412,7 @@ export function StateformGeodesic({
 
   const svgRef = useStateformClock(
     (tick) => {
-      const { t, dt, sample } = tick;
+      const { t, step, dt, sample } = tick;
       const spin = rotate(tick);
       const amp = 0.35 + 0.65 * clamp(intensity, 0, 1);
       const meta = STATEFORM_METADATA[state];
@@ -408,10 +424,23 @@ export function StateformGeodesic({
       const centerE = sample(0, 0).e;
       const resolving = meta.domain === "outcome" || state === "approval";
 
-      // 3D whole-body orientation & translation responding to state semantics.
-      // Continuous rotation comes solely from velocity-integrated `spin`; bounded
-      // `yawOffset`, `pitch`, and `roll` add expressive gaze and tilt without wrap jumps.
-      let targetPitch = -0.32;
+      // Integrate vertical tumble (pitch around X) strictly with `step` (never `dt`)
+      // so interruptions and reversals brake smoothly from the live 3D orientation.
+      const pr = pitchRotor.current;
+      const pitchBrake = state === "error" ? 24 : 8;
+      const targetPitchVel =
+        state === "memory"
+          ? 0.58 * Math.cos(1.5 * t)
+          : state === "verifying"
+            ? (PITCH_RATES.verifying ?? 0) * (1 - lock)
+            : (PITCH_RATES[state] ?? 0);
+      pr.velocity = damp(pr.velocity, targetPitchVel, (damping * pitchBrake) / 11, dt);
+      pr.angle = (pr.angle + step * pr.velocity) % (2 * Math.PI);
+
+      // 3D whole-body orientation & vertical/horizontal translation responding to state semantics.
+      // Continuous 3D tumbling comes from velocity-integrated `spin` (yaw) and `pr.angle` (pitch);
+      // bounded offsets add expressive gaze, tilt, and Y-axis float/recoil without wrap jumps.
+      let targetPitchOffset = -0.32;
       let targetYawOffset = 0.12;
       let targetRoll = 0.08;
       let targetDx = 0;
@@ -419,130 +448,173 @@ export function StateformGeodesic({
 
       switch (state) {
         case "idle":
-          targetPitch = -0.3 + 0.08 * Math.sin((2 * Math.PI * t) / 4.8) * amp;
+          targetPitchOffset = -0.3 + 0.14 * Math.sin((2 * Math.PI * t) / 4.8) * amp;
           targetYawOffset = 0.12 + 0.12 * Math.sin((2 * Math.PI * t) / 9.6) * amp;
+          targetDy = -3.6 * (centerE - 0.5) * amp;
           break;
         case "listening":
-          targetPitch = -0.28 + 0.08 * (centerE - 0.5) * amp;
+          targetPitchOffset = -0.28 + 0.12 * (centerE - 0.5) * amp;
+          targetDy = -3.2 * (centerE - 0.5) * amp;
           break;
         case "uploading": {
           const topE = sample(0, -0.75).e;
           const botE = sample(0, 0.75).e;
-          targetPitch = -0.44 + 0.14 * (topE - botE) * amp;
-          targetDy = -3.4 * (topE - botE) * amp;
+          targetPitchOffset = -0.38 + 0.18 * (topE - botE) * amp;
+          targetDy = -5.6 * (topE - botE) * amp - 2.0 * amp;
           break;
         }
         case "paused":
-          targetPitch = -0.3;
+          targetPitchOffset = -0.3;
           targetYawOffset = 0.1;
           targetRoll = 0;
           break;
         case "reading": {
           const topE = sample(0, -0.75).e;
           const botE = sample(0, 0.75).e;
-          targetPitch = -0.3 + 0.24 * (botE - topE) * amp;
-          targetDy = 2.6 * (botE - topE) * amp;
+          targetPitchOffset = -0.28 + 0.26 * (botE - topE) * amp;
+          targetDy = 5.8 * (botE - topE) * amp;
           break;
         }
         case "memory":
-          targetPitch = -0.28 + 0.16 * Math.sin(t * 1.5) * amp;
-          targetRoll = 0.12 * Math.sin(t * 1.5) * amp;
+          targetPitchOffset = -0.28 + 0.18 * Math.sin(t * 1.5) * amp;
+          targetRoll = 0.14 * Math.sin(t * 1.5) * amp;
+          targetDy = -4.2 * Math.sin(t * 1.5) * amp;
           break;
         case "compacting":
-          targetPitch = -0.32 + 0.12 * squeeze;
+          targetPitchOffset = -0.32 + 0.14 * squeeze;
           targetRoll = 0.06 * (1 - squeeze);
+          targetDy = 2.8 * squeeze;
           break;
         case "thinking":
-          targetPitch = -0.3 + 0.28 * Math.sin(t * 0.92) * amp;
-          targetRoll = 0.16 * Math.cos(t * 0.68) * amp;
+          targetPitchOffset = -0.3 + 0.24 * Math.sin(t * 0.92) * amp;
+          targetRoll = 0.18 * Math.cos(t * 0.68) * amp;
+          targetDy = -4.2 * Math.sin(t * 1.65) * amp;
           break;
-        case "planning":
-          targetPitch = -0.24;
+        case "planning": {
+          const topE = sample(0, -0.75).e;
+          const botE = sample(0, 0.75).e;
+          targetPitchOffset = -0.24 + 0.18 * (botE - topE) * amp;
           targetRoll = 0;
+          targetDy = 5.4 * (botE - topE) * amp;
           break;
+        }
         case "coding": {
+          const topE = sample(0, -0.75).e;
+          const botE = sample(0, 0.75).e;
           const leftE = sample(-0.75, 0).e;
           const rightE = sample(0.75, 0).e;
-          targetPitch = -0.24;
-          targetYawOffset = 0.1 + 0.22 * (rightE - leftE) * amp;
+          targetPitchOffset = -0.24 + 0.14 * (botE - topE) * amp;
+          targetYawOffset = 0.1 + 0.24 * (rightE - leftE) * amp;
           targetRoll = 0;
+          targetDx = 3.2 * (rightE - leftE) * amp;
+          targetDy = 5.0 * (botE - topE) * amp;
           break;
         }
         case "verifying":
-          targetPitch = -0.3 + 0.12 * (1 - lock) * amp;
+          targetPitchOffset = -0.3 + 0.14 * (1 - lock) * amp;
           targetRoll = 0.14 * (1 - lock) * amp;
+          targetDy = -3.8 * (1 - lock) * Math.sin((2 * Math.PI * t) / 1.96) * amp;
           break;
         case "searching": {
           const bx = Math.cos(t * 3.2);
           const by = Math.sin(t * 3.2);
-          targetPitch = -0.28 + 0.26 * by * amp;
+          targetPitchOffset = -0.28 + 0.26 * by * amp;
           targetYawOffset = 0.12 + 0.22 * bx * amp;
-          targetDx = 3.2 * bx * amp;
-          targetDy = 3.2 * by * amp;
+          targetDx = 4.2 * bx * amp;
+          targetDy = 4.2 * by * amp;
           break;
         }
         case "browsing": {
           const fx = Math.sin(t * 1.35);
           const fy = Math.cos(t * 0.95);
-          targetPitch = -0.28 + 0.32 * fy * amp;
+          targetPitchOffset = -0.28 + 0.32 * fy * amp;
           targetYawOffset = 0.12 + 0.38 * fx * amp;
-          targetDx = 4.2 * fx * amp;
-          targetDy = 4.2 * fy * amp;
+          targetDx = 5.0 * fx * amp;
+          targetDy = 5.0 * fy * amp;
           break;
         }
         case "streaming": {
           const leftE = sample(-0.75, 0).e;
           const rightE = sample(0.75, 0).e;
-          targetPitch = -0.28;
+          targetPitchOffset = -0.28 + 0.08 * Math.sin(t * 2.8) * amp;
           targetYawOffset = 0.12 + 0.26 * (rightE - leftE) * amp;
-          targetDx = 2.6 * (rightE - leftE) * amp;
+          targetDx = 2.8 * (rightE - leftE) * amp;
+          targetDy = -2.4 * Math.sin(t * 2.8) * amp;
           break;
         }
         case "executing":
-          targetPitch = -0.28 + 0.08 * beat;
-          targetRoll = 0.07 * beat;
+          targetPitchOffset = -0.28 + 0.14 * beat;
+          targetRoll = 0.08 * beat;
+          targetDy = -4.2 * beat;
           break;
         case "tool-calling":
-          targetPitch = -0.26;
+          targetPitchOffset = -0.26 - 0.14 * (1 - transfer * transfer) * amp;
           targetYawOffset = 0.12 + 0.42 * transfer;
-          targetDx = 8.4 * transfer;
+          targetDx = 8.0 * transfer;
+          // Parabolic lift as the shell arcs between left and right ports
+          targetDy = -3.8 * (1 - transfer * transfer) * amp;
           break;
         case "delegating":
-          targetPitch = -0.32 + 0.1 * Math.sin(t * 2.1) * amp;
+          targetPitchOffset = -0.32 + 0.14 * Math.sin(t * 2.1) * amp;
+          targetDy = -3.6 * (centerE - 0.45) * amp;
           break;
         case "approval":
-          targetPitch = -0.28 - 0.08 * centerE * amp;
+          targetPitchOffset = -0.28 - 0.12 * centerE * amp;
+          targetDy = -4.2 * (centerE - 0.42) * amp;
           break;
         case "asking":
           // Inquisitive upward-right gaze lift once per cycle
-          targetPitch = -0.24 - 0.34 * centerE * amp;
+          targetPitchOffset = -0.24 - 0.34 * centerE * amp;
           targetYawOffset = 0.12 + 0.36 * centerE * amp;
           targetRoll = -0.14 * centerE * amp;
-          targetDx = 3.4 * centerE * amp;
-          targetDy = -3.8 * centerE * amp;
+          targetDx = 3.6 * centerE * amp;
+          targetDy = -5.6 * centerE * amp;
+          break;
+        case "success":
+          targetPitchOffset = -0.32 - 0.1 * (centerE - 0.5);
+          targetDy = -3.8 * (centerE - 0.5) * amp;
+          break;
+        case "warning":
+          targetPitchOffset = -0.32 + 0.12 * (centerE - 0.5);
+          targetDy = -3.2 * (centerE - 0.5) * amp;
           break;
         case "error": {
           const recoil = clamp((0.64 - centerE) / 0.42, 0, 1);
-          targetPitch = -0.32 + 0.16 * recoil;
+          targetPitchOffset = -0.32 + 0.22 * recoil;
           targetRoll = 0.18 * recoil;
+          targetDy = 5.2 * recoil;
           break;
         }
+        case "cancelled":
+          targetPitchOffset = -0.24 + 0.14 * (1 - centerE);
+          targetDy = 3.0 * (1 - centerE);
+          break;
         default:
           break;
       }
 
+      targetDx = clamp(targetDx, -8.2, 8.2);
+      targetDy = clamp(targetDy, -7.2, 7.2);
+
       const p = pose.current;
       const bodyRate = state === "error" ? damping * 1.45 : damping * 0.92;
-      p.pitch = damp(p.pitch, targetPitch, bodyRate, dt);
+      // Gravity-weighted Y response: downward drops respond crisper than upward floats.
+      const yRate =
+        state === "error"
+          ? damping * 1.45
+          : targetDy > p.dy
+            ? damping * 1.28
+            : damping * 0.96;
+      p.pitch = damp(p.pitch, targetPitchOffset, bodyRate, dt);
       p.yawOffset = damp(p.yawOffset, targetYawOffset, bodyRate, dt);
       p.roll = damp(p.roll, targetRoll, bodyRate, dt);
       p.dx = damp(p.dx, targetDx, damping * 1.08, dt);
-      p.dy = damp(p.dy, targetDy, damping * 1.08, dt);
+      p.dy = damp(p.dy, targetDy, yRate, dt);
 
       // Keep total projection safely inside the 100×100 viewport across all shifts.
       const shiftMag = Math.hypot(p.dx, p.dy);
-      const baseRadius = clamp(37.6 + 1.4 * (w - 1) - shiftMag * 0.44, 31.8, 39.2);
-      const mat = buildRotationMatrix(p.pitch, spin + p.yawOffset, p.roll);
+      const baseRadius = clamp(37.6 + 1.4 * (w - 1) - shiftMag * 0.48, 31.4, 39.2);
+      const mat = buildRotationMatrix(pr.angle + p.pitch, spin + p.yawOffset, p.roll);
 
       // Update quiet circumsphere datum hairline.
       const targetBezelR =

@@ -13,6 +13,8 @@ export { StateformOrbit } from "./renderers/orbit";
 export { StateformSignal } from "./renderers/signal";
 export { StateformStrata } from "./renderers/strata";
 export { StateformGeodesic } from "./renderers/geodesic";
+export { StateformGimbal } from "./renderers/gimbal";
+export { StateformMobius } from "./renderers/mobius";
 
 export {
   evalField,

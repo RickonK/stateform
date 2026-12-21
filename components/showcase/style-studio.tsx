@@ -31,6 +31,8 @@ const DESCRIPTIONS = {
   flux: "Liquid drops draw together, merge and drift apart.",
   strata: "Translucent superellipse wafers levitate, compress, shear and rotate along a central spine.",
   geodesic: "Articulated 3D polyhedral plates tumble, tilt and breathe radially along their surface normals.",
+  gimbal: "Nested concentric 3D rings pivot smoothly on orthogonal trunnions with gyroscopic inertia.",
+  mobius: "A single unbroken 3D Möbius band twists, breathes and glides across continuous fold-split curves.",
 } satisfies Record<StateformVariant, string>;
 
 // Give slow gestures time to finish before advancing the showcase.

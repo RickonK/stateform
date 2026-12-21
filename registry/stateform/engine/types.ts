@@ -100,6 +100,8 @@ export const STATEFORM_VARIANTS = [
   "flux",
   "strata",
   "geodesic",
+  "gimbal",
+  "mobius",
 ] as const;
 
 export type StateformVariant = (typeof STATEFORM_VARIANTS)[number];

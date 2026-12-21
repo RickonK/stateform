@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Stateform
-description: One clock. A field of energy, curvature and orientation. Twelve geometric projections.
+description: One clock. A field of energy, curvature and orientation. Fourteen geometric projections.
 colors:
   light:
     background: "#ffffff"
@@ -36,7 +36,7 @@ A satellite stays on its ellipse. A column keeps its foot. A drop joins another 
 
 ![Ten animated interpretations of thinking, with shifting facets, rising columns, orbiting points, and merging drops.](docs/assets/styles.gif)
 
-[01 Form & Craft](#01-form--craft) · [02 Engineering Axioms](#02-engineering-axioms) · [03 Time & Field](#03-time--field) · [04 States & Rhythm](#04-states--rhythm) · [05 The Twelve Geometries](#05-the-twelve-geometries) · [06 Exhibition](#06-exhibition) · [07 Admission](#07-admission)
+[01 Form & Craft](#01-form--craft) · [02 Engineering Axioms](#02-engineering-axioms) · [03 Time & Field](#03-time--field) · [04 States & Rhythm](#04-states--rhythm) · [05 The Fourteen Geometries](#05-the-fourteen-geometries) · [06 Exhibition](#06-exhibition) · [07 Admission](#07-admission)
 
 ## 01 Form & Craft
 
@@ -153,7 +153,7 @@ Every projection should preserve the distinguishing rhythm within each confusabl
 | Approval / asking / warning / error | Calm held plateau (`approval`), asymmetric open lift (`asking`), steady inward repeat (`warning`), double recoil with `0.62×` attenuation (`error`). |
 | Success / cancelled / paused | Outward bloom resting bright (`success`), edge-first recession resting low (`cancelled`), constant geometric stasis from entry (`paused`). |
 
-## 05 The Twelve Geometries
+## 05 The Fourteen Geometries
 
 **One clock, one field, shared events.** The kernel owns phase, field evaluation, handoff, and shared semantic events (`compression`, `handoff`, `executionBeat`, `alignment`, plus `useRotation`). Each projection chooses its physical archetype, sample layout, structural constraints, optical layering, and material damping. When a projection needs an event that spatial averaging would erase (such as parity in `Signal` or compression lock in `Nest` and `Iris`), read the shared kernel helper rather than inventing an independent local rhythm.
 
@@ -171,6 +171,8 @@ Every projection should preserve the distinguishing rhythm within each confusabl
 | [Flux](registry/stateform/renderers/flux.tsx) | 2/3/4 (`3`) | **Liquid metaball contour.** Ordered drop sources around a moving center → reach, drop radius, spin, iso-surface topology ($\sum (R_i / d_i)^4 = 1$). | Marching-squares contour smoothly fuses and splits drops with saddle disambiguation; bulk flow pairs with local surface tension. |
 | [Strata](registry/stateform/renderers/strata.tsx) | 3/4/5 (`4`) | **Floating architectural wafers.** Stacked translucent Lamé slabs along a vertical spine in bottom-to-top painter's order → elevation, scale, horizontal shear, exponent `n`, in-plane twist. | Diagonal gradient fill + beveled underside thickness + bright luminous rim; light leads mass (`1.55×`), gravity pulls falling wafers faster (`1.34×`), and a quiet `0.09` datum spine anchors stack compression. |
 | [Geodesic](registry/stateform/renderers/geodesic.tsx) | 8/12/20 (`12`) | **Articulated 3D Platonic shell.** Fixed unit polyhedron faces (octahedron, dodecahedron, icosahedron) moving strictly inside their convex Voronoi cones → radial lift, plate scale, 3D orientation (`pitch`, `yaw`, `roll`), bounded gaze drift. | Perspective projection + back-to-front painter's sorting; directional Lambertian shading + diagonal gradient on front plates, translucent back hemisphere, and a quiet `0.085` circumsphere bezel. |
+| [Gimbal](registry/stateform/renderers/gimbal.tsx) | 2/3/4 (`3`) | **3D armillary gyroscope.** Strictly nested concentric spherical rings ($R_0 > R_1 > \dots > R_{K-1}$) hinged on alternating orthogonal trunnion axes → hierarchical 3D yaw/pitch/roll/hinges, radial breathing, bounded gaze drift. | Exact analytic elliptical half-arcs (back/front split at $z = 0$) with zero polygon facets; directional per-ring gradients + specular front rim, orthogonal pivot pins, stabilized core jewel, and outer-to-inner inertial cascade damping. |
+| [Mobius](registry/stateform/renderers/mobius.tsx) | 1/3/5 (`3`) | **Unbroken 3D Möbius band.** Single non-orientable topological strip with odd half-twists ($1, 3, 5$) → 3D orientation, continuous twist phase, local radial swell & ribbon width, bounded gaze drift. | Decomposed strictly at physical silhouette folds ($n_z = 0$) into C¹ Catmull-Rom cubic Bézier sheets with zero facet seams; back-to-front painter's sorting, per-sheet 3-stop directional gradients, luminous dual rims, and a quiet `0.08` bezel. |
 
 ### Key geometric invariants
 
@@ -178,6 +180,8 @@ Every projection should preserve the distinguishing rhythm within each confusabl
 * **Iris.** For $N$ equally spaced blade normals, neighboring supports satisfy $r_{i-1} + r_{i+1} \ge 2 r_i \cos(2\pi / N)$ before constructing blade paths so seams stay disjoint across interruptions.
 * **Flux.** Source order is preserved around the moving center; contour loop count may change freely as drops fuse and separate.
 * **Geodesic.** Every plate vertex is placed by homothety $\mathbf{p}_{i,j} = r_i(\mathbf{c}_i + s_i(\mathbf{v}_{i,j} - \mathbf{c}_i))$ with $s_i \le 0.955$, keeping every plate strictly inside its own convex solid-angle cone so plates never interpenetrate in 3D across interruptions.
+* **Gimbal.** Concentric rings occupy disjoint spherical radii $R_0 > R_1 > \dots > R_{K-1}$; at any 2D screen crossing $(x, y)$, orthographic depth satisfies $|z_{\mathrm{outer}}| > |z_{\mathrm{inner}}|$, so splitting each circle analytically at $z = 0$ guarantees exact back-to-front occlusion with zero 3D collision or polygonal faceting.
+* **Mobius.** Odd half-twist counts ($k \in \{1, 3, 5\}$) preserve a single non-orientable band whose boundary edges swap smoothly across $\theta = 2\pi$; sheet cuts occur strictly at exact silhouette folds ($n_z(\theta) = 0$) so smooth spline fills never exhibit artificial mid-surface seams.
 
 ## 06 Exhibition
 

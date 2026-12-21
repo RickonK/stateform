@@ -20,9 +20,9 @@ At $n = 1$, four straight edges form a diamond. As $n$ increases, the corners so
 
 The animation moves between the [target exponents](registry/stateform/engine/fields.ts) for five states. Size and orientation stay fixed so you can see what the exponent does. In Nest, switch from Memory to Compacting. Switch to Idle before the corners finish forming. The curve starts rounding out from wherever you interrupted it. **The beauty of this transition is that one equation draws both endpoints and every frame in between.**
 
-## Twelve styles, twelve geometric rules
+## Fourteen styles, fourteen geometric rules
 
-The preview below shows `thinking` across crystal facets, rising columns, orbiting points, and merging drops. Every style—including [Strata](https://stateform.vercel.app/styles/strata) and [Geodesic](https://stateform.vercel.app/styles/geodesic)—reads the same underlying pulse through its own geometric invariant.
+The preview below shows `thinking` across crystal facets, rising columns, orbiting points, and merging drops. Every style—including [Strata](https://stateform.vercel.app/styles/strata), [Geodesic](https://stateform.vercel.app/styles/geodesic), [Gimbal](https://stateform.vercel.app/styles/gimbal), and [Mobius](https://stateform.vercel.app/styles/mobius)—reads the same underlying pulse through its own geometric invariant.
 
 ![Ten animated interpretations of thinking, with shifting facets, rising columns, orbiting points, and merging drops.](docs/assets/styles.gif)
 
@@ -40,14 +40,16 @@ The preview below shows `thinking` across crystal facets, rising columns, orbiti
 | [Flux](https://stateform.vercel.app/styles/flux) | Each drop contributes a field that fades with distance. Trace one contour of the sum and two drops join as they approach. |
 | [Strata](https://stateform.vercel.app/styles/strata) | Translucent superellipse wafers float along a vertical spine, compressing, shearing and turning in 2.5D space. |
 | [Geodesic](https://stateform.vercel.app/styles/geodesic) | Articulated 3D polyhedral plates tumble and breathe radially along their surface normals inside a circumsphere. |
+| [Gimbal](https://stateform.vercel.app/styles/gimbal) | Nested concentric 3D rings pivot smoothly on orthogonal trunnions with gyroscopic inertia and exact arc depth occlusion. |
+| [Mobius](https://stateform.vercel.app/styles/mobius) | A single unbroken 3D Möbius band twists, swells and ripples as silky fold-split Bézier sheets inside a quiet bezel. |
 
-[Switch the gallery to Compacting](https://stateform.vercel.app/?state=compacting). Iris narrows its aperture, Nest draws its shells inward, Flux pulls its drops together, Strata presses its floating wafers into a tight stack, and Geodesic seals its 3D plates around its core. You can see the same inward gesture in monochrome. Stateform inherits the text color by default and uses React, TypeScript, and SVG without an animation library.
+[Switch the gallery to Compacting](https://stateform.vercel.app/?state=compacting). Iris narrows its aperture, Nest draws its shells inward, Flux pulls its drops together, Strata presses its floating wafers into a tight stack, Geodesic seals its 3D plates, Gimbal folds its hinged rings inward, and Mobius tightens its twisted band. You can see the same inward gesture in monochrome. Stateform inherits the text color by default and uses React, TypeScript, and SVG without an animation library.
 
 ## Design language
 
 Every Stateform projection follows a shared specification documented in [DESIGN.md](DESIGN.md): **geometry determines what survives, state determines what changes, and optical craft determines whether the form feels alive.**
 
-- **One field, continuous interruption** — All twelve styles sample the same `[-1, 1]²` field of energy, curvature, and orientation `(e, rx, rot)`. Switching states mid-motion redirects smoothly from the live pose without snapping back to an initial frame.
+- **One field, continuous interruption** — All fourteen styles sample the same `[-1, 1]²` field of energy, curvature, and orientation `(e, rx, rot)`. Switching states mid-motion redirects smoothly from the live pose without snapping back to an initial frame.
 - **Physical archetype, never a chart or pictogram** — Each projection starts from a tangible optical or architectural form on a shared `100 × 100` stage, avoiding raw sparklines, menu icons, or literal checkmarks and crosses on outcome states.
 - **One ink, layered light** — Marks render solely in `currentColor` and stay legible even if opacity is flattened, while using tonal luminance, directional shading, and quiet architectural hairlines (`0.08–0.10`) to give monochrome ink physical depth.
 - **Material kinetics** — Rather than uniform linear damping, each material carries its own response: optical afterglow in `Hex`, gravity in `Isometric` and `Strata`, staggered channel follow-through in `Lattice` and `Prism`, and velocity-integrated braking in `Orbit`, `Iris`, and `Flux`.
@@ -56,7 +58,7 @@ Read [DESIGN.md](DESIGN.md) for the complete tokens, axioms, 23-state rhythm tab
 
 ## Use in React
 
-In a project initialized with shadcn, install all twelve styles:
+In a project initialized with shadcn, install all fourteen styles:
 
 ```sh
 npx shadcn@latest add https://stateform.vercel.app/r/stateform.json

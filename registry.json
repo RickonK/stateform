@@ -6,8 +6,8 @@
     {
       "name": "stateform",
       "type": "registry:component",
-      "title": "Stateform (All 12 Geometries)",
-      "description": "Zero-dependency, rule-based morphing AI agent state animation engine with 23 canonical states and 12 geometries (Lattice, Prism, Nest, Mondrian, Hex, Isometric, Signal, Orbit, Iris, Flux, Strata, Geodesic).",
+      "title": "Stateform (All 14 Geometries)",
+      "description": "Zero-dependency, rule-based morphing AI agent state animation engine with 23 canonical states and 14 geometries (Lattice, Prism, Nest, Mondrian, Hex, Isometric, Signal, Orbit, Iris, Flux, Strata, Geodesic, Gimbal, Mobius).",
       "files": [
         { "path": "registry/stateform/engine/types.ts", "type": "registry:lib", "target": "components/stateform/engine/types.ts" },
         { "path": "registry/stateform/engine/math.ts", "type": "registry:lib", "target": "components/stateform/engine/math.ts" },
@@ -26,6 +26,8 @@
         { "path": "registry/stateform/renderers/flux.tsx", "type": "registry:component", "target": "components/stateform/renderers/flux.tsx" },
         { "path": "registry/stateform/renderers/strata.tsx", "type": "registry:component", "target": "components/stateform/renderers/strata.tsx" },
         { "path": "registry/stateform/renderers/geodesic.tsx", "type": "registry:component", "target": "components/stateform/renderers/geodesic.tsx" },
+        { "path": "registry/stateform/renderers/gimbal.tsx", "type": "registry:component", "target": "components/stateform/renderers/gimbal.tsx" },
+        { "path": "registry/stateform/renderers/mobius.tsx", "type": "registry:component", "target": "components/stateform/renderers/mobius.tsx" },
         { "path": "registry/stateform/stateform.tsx", "type": "registry:component", "target": "components/stateform/stateform.tsx" },
         { "path": "registry/stateform/stateform-badge.tsx", "type": "registry:component", "target": "components/stateform/stateform-badge.tsx" },
         { "path": "registry/stateform/index.ts", "type": "registry:lib", "target": "components/stateform/index.ts" }
@@ -189,6 +191,34 @@
         { "path": "registry/stateform/engine/use-clock.ts", "type": "registry:lib", "target": "components/stateform/engine/use-clock.ts" },
         { "path": "registry/stateform/engine/rotation.ts", "type": "registry:lib", "target": "components/stateform/engine/rotation.ts" },
         { "path": "registry/stateform/renderers/geodesic.tsx", "type": "registry:component", "target": "components/stateform/renderers/geodesic.tsx" }
+      ]
+    },
+    {
+      "name": "stateform-gimbal",
+      "type": "registry:component",
+      "title": "Stateform Gimbal",
+      "description": "Nested concentric 3D armillary gimbal rings (2 / 3 / 4 rings) pivoting on orthogonal trunnions with smooth analytic arc occlusion and inertial cascade damping.",
+      "files": [
+        { "path": "registry/stateform/engine/types.ts", "type": "registry:lib", "target": "components/stateform/engine/types.ts" },
+        { "path": "registry/stateform/engine/math.ts", "type": "registry:lib", "target": "components/stateform/engine/math.ts" },
+        { "path": "registry/stateform/engine/fields.ts", "type": "registry:lib", "target": "components/stateform/engine/fields.ts" },
+        { "path": "registry/stateform/engine/use-clock.ts", "type": "registry:lib", "target": "components/stateform/engine/use-clock.ts" },
+        { "path": "registry/stateform/engine/rotation.ts", "type": "registry:lib", "target": "components/stateform/engine/rotation.ts" },
+        { "path": "registry/stateform/renderers/gimbal.tsx", "type": "registry:component", "target": "components/stateform/renderers/gimbal.tsx" }
+      ]
+    },
+    {
+      "name": "stateform-mobius",
+      "type": "registry:component",
+      "title": "Stateform Mobius",
+      "description": "Unbroken 3D non-orientable Möbius band (1 / 3 / 5 half-twists) decomposed at exact silhouette folds into silky Catmull-Rom cubic Bézier sheets.",
+      "files": [
+        { "path": "registry/stateform/engine/types.ts", "type": "registry:lib", "target": "components/stateform/engine/types.ts" },
+        { "path": "registry/stateform/engine/math.ts", "type": "registry:lib", "target": "components/stateform/engine/math.ts" },
+        { "path": "registry/stateform/engine/fields.ts", "type": "registry:lib", "target": "components/stateform/engine/fields.ts" },
+        { "path": "registry/stateform/engine/use-clock.ts", "type": "registry:lib", "target": "components/stateform/engine/use-clock.ts" },
+        { "path": "registry/stateform/engine/rotation.ts", "type": "registry:lib", "target": "components/stateform/engine/rotation.ts" },
+        { "path": "registry/stateform/renderers/mobius.tsx", "type": "registry:component", "target": "components/stateform/renderers/mobius.tsx" }
       ]
     }
   ]

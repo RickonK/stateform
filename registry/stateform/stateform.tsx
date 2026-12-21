@@ -5,6 +5,8 @@ import { resolveState, type StateformProps } from "./engine/types";
 import { StateformIris } from "./renderers/iris";
 import { StateformFlux } from "./renderers/flux";
 import { StateformGeodesic } from "./renderers/geodesic";
+import { StateformGimbal } from "./renderers/gimbal";
+import { StateformMobius } from "./renderers/mobius";
 import { StateformStrata } from "./renderers/strata";
 import { StateformHex } from "./renderers/hex";
 import { StateformIsometric } from "./renderers/isometric";
@@ -80,6 +82,10 @@ export function Stateform({
       return <StateformStrata {...shared} />;
     case "geodesic":
       return <StateformGeodesic {...shared} />;
+    case "gimbal":
+      return <StateformGimbal {...shared} />;
+    case "mobius":
+      return <StateformMobius {...shared} />;
     case "lattice":
     default:
       return <StateformLattice {...shared} />;

@@ -374,6 +374,26 @@ export const STATEFORM_VARIANT_METADATA: Record<StateformVariant, StateformVaria
     defaultDensity: 12,
     densityLabel: "Faces",
   },
+  gimbal: {
+    id: "gimbal",
+    name: "Gimbal",
+    zhName: "万向仪",
+    tagline: "Nested concentric 3D rings pivot on orthogonal trunnions with smooth arc depth occlusion.",
+    geometry: "2 / 3 / 4 hinged 3D rings",
+    densityOptions: [2, 3, 4],
+    defaultDensity: 3,
+    densityLabel: "Rings",
+  },
+  mobius: {
+    id: "mobius",
+    name: "Mobius",
+    zhName: "莫比乌斯环",
+    tagline: "A single unbroken 3D Möbius band twists, swells and ripples as silky fold-split Bézier sheets.",
+    geometry: "1 / 3 / 5-twist 3D band",
+    densityOptions: [1, 3, 5],
+    defaultDensity: 3,
+    densityLabel: "Twists",
+  },
 };
 
 export interface EvalFieldOptions {
