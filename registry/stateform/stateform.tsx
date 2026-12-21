@@ -4,6 +4,7 @@ import { STATEFORM_METADATA, STATEFORM_VARIANT_METADATA } from "./engine/fields"
 import { resolveState, type StateformProps } from "./engine/types";
 import { StateformIris } from "./renderers/iris";
 import { StateformFlux } from "./renderers/flux";
+import { StateformStrata } from "./renderers/strata";
 import { StateformHex } from "./renderers/hex";
 import { StateformIsometric } from "./renderers/isometric";
 import { StateformOrbit } from "./renderers/orbit";
@@ -74,6 +75,8 @@ export function Stateform({
       return <StateformIris {...shared} />;
     case "flux":
       return <StateformFlux {...shared} />;
+    case "strata":
+      return <StateformStrata {...shared} />;
     case "lattice":
     default:
       return <StateformLattice {...shared} />;

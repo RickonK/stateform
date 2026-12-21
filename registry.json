@@ -6,8 +6,8 @@
     {
       "name": "stateform",
       "type": "registry:component",
-      "title": "Stateform (All 10 Geometries)",
-      "description": "Zero-dependency, rule-based morphing AI agent state animation engine with 23 canonical states and 10 geometries (Lattice, Prism, Nest, Mondrian, Hex, Isometric, Signal, Orbit, Iris, Flux).",
+      "title": "Stateform (All 11 Geometries)",
+      "description": "Zero-dependency, rule-based morphing AI agent state animation engine with 23 canonical states and 11 geometries (Lattice, Prism, Nest, Mondrian, Hex, Isometric, Signal, Orbit, Iris, Flux, Strata).",
       "files": [
         { "path": "registry/stateform/engine/types.ts", "type": "registry:lib", "target": "components/stateform/engine/types.ts" },
         { "path": "registry/stateform/engine/math.ts", "type": "registry:lib", "target": "components/stateform/engine/math.ts" },
@@ -24,6 +24,7 @@
         { "path": "registry/stateform/engine/rotation.ts", "type": "registry:lib", "target": "components/stateform/engine/rotation.ts" },
         { "path": "registry/stateform/renderers/iris.tsx", "type": "registry:component", "target": "components/stateform/renderers/iris.tsx" },
         { "path": "registry/stateform/renderers/flux.tsx", "type": "registry:component", "target": "components/stateform/renderers/flux.tsx" },
+        { "path": "registry/stateform/renderers/strata.tsx", "type": "registry:component", "target": "components/stateform/renderers/strata.tsx" },
         { "path": "registry/stateform/stateform.tsx", "type": "registry:component", "target": "components/stateform/stateform.tsx" },
         { "path": "registry/stateform/stateform-badge.tsx", "type": "registry:component", "target": "components/stateform/stateform-badge.tsx" },
         { "path": "registry/stateform/index.ts", "type": "registry:lib", "target": "components/stateform/index.ts" }
@@ -159,6 +160,20 @@
         { "path": "registry/stateform/engine/use-clock.ts", "type": "registry:lib", "target": "components/stateform/engine/use-clock.ts" },
         { "path": "registry/stateform/engine/rotation.ts", "type": "registry:lib", "target": "components/stateform/engine/rotation.ts" },
         { "path": "registry/stateform/renderers/flux.tsx", "type": "registry:component", "target": "components/stateform/renderers/flux.tsx" }
+      ]
+    },
+    {
+      "name": "stateform-strata",
+      "type": "registry:component",
+      "title": "Stateform Strata",
+      "description": "Translucent 2.5D architectural superellipse wafers levitating, shearing and morphing along a vertical spine.",
+      "files": [
+        { "path": "registry/stateform/engine/types.ts", "type": "registry:lib", "target": "components/stateform/engine/types.ts" },
+        { "path": "registry/stateform/engine/math.ts", "type": "registry:lib", "target": "components/stateform/engine/math.ts" },
+        { "path": "registry/stateform/engine/fields.ts", "type": "registry:lib", "target": "components/stateform/engine/fields.ts" },
+        { "path": "registry/stateform/engine/use-clock.ts", "type": "registry:lib", "target": "components/stateform/engine/use-clock.ts" },
+        { "path": "registry/stateform/engine/rotation.ts", "type": "registry:lib", "target": "components/stateform/engine/rotation.ts" },
+        { "path": "registry/stateform/renderers/strata.tsx", "type": "registry:component", "target": "components/stateform/renderers/strata.tsx" }
       ]
     }
   ]

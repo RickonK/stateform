@@ -11,6 +11,7 @@ export { StateformHex } from "./renderers/hex";
 export { StateformIsometric } from "./renderers/isometric";
 export { StateformOrbit } from "./renderers/orbit";
 export { StateformSignal } from "./renderers/signal";
+export { StateformStrata } from "./renderers/strata";
 
 export {
   evalField,

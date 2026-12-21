@@ -354,6 +354,16 @@ export const STATEFORM_VARIANT_METADATA: Record<StateformVariant, StateformVaria
     defaultDensity: 3,
     densityLabel: "Drops",
   },
+  strata: {
+    id: "strata",
+    name: "Strata",
+    zhName: "浮层",
+    tagline: "Translucent superellipse wafers levitate, shear and morph along a vertical spine.",
+    geometry: "2.5D stacked Lamé wafers",
+    densityOptions: [3, 4, 5],
+    defaultDensity: 4,
+    densityLabel: "Layers",
+  },
 };
 
 export interface EvalFieldOptions {

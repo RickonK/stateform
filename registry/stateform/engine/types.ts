@@ -98,6 +98,7 @@ export const STATEFORM_VARIANTS = [
   "orbit",
   "iris",
   "flux",
+  "strata",
 ] as const;
 
 export type StateformVariant = (typeof STATEFORM_VARIANTS)[number];

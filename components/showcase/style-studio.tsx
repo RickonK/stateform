@@ -29,6 +29,7 @@ const DESCRIPTIONS = {
   orbit: "Points travel along tilted orbits that expand and contract around a core.",
   iris: "Interlocking aperture blades pivot around a ring, dilating, rippling and locking around a central void.",
   flux: "Liquid drops draw together, merge and drift apart.",
+  strata: "Translucent superellipse wafers levitate, compress, shear and rotate along a central spine.",
 } satisfies Record<StateformVariant, string>;
 
 // Give slow gestures time to finish before advancing the showcase.
