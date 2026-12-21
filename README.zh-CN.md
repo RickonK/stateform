@@ -20,9 +20,9 @@ $$
 
 动图让指数在五个状态的[目标值](registry/stateform/engine/fields.ts)之间往返，保持大小和朝向不变。试着在 Nest 里从记忆（Memory）切到压缩（Compacting），趁轮廓还没变方时切回待机（Idle）。曲线会从当下的弧度接着变圆。**这种连续变化的美，在于起点、终点和中途的每一帧，都能用同一个方程画出来。**
 
-## 十一种风格，十一条几何规则
+## 十二种风格，十二条几何规则
 
-下图演示了「思考」如何在晶面、柱阵、轨道与液滴间展开。包括第十一种风格 [Strata](https://stateform.vercel.app/styles/strata) 在内，所有风格都通过各自的几何不变量读取同一个底层场。
+下图演示了「思考」如何在晶面、柱阵、轨道与液滴间展开。包括 [Strata](https://stateform.vercel.app/styles/strata) 与 [Geodesic](https://stateform.vercel.app/styles/geodesic) 在内，所有风格都通过各自的几何不变量读取同一个底层场。
 
 ![十种风格同步演示「思考」：晶面明暗交错，柱体起伏，轨道上的点旋转，液滴聚合又分开。](docs/assets/styles.gif)
 
@@ -39,14 +39,15 @@ $$
 | [Iris](https://stateform.vercel.app/styles/iris) | 相邻叶片共用一条分界线。各条边向内推移，中央的多边形就收成一个光点。 |
 | [Flux](https://stateform.vercel.app/styles/flux) | 叠加每颗液滴向外衰减的影响，沿同一个数值描出等值线。两滴靠近时，轮廓自然连成一片。 |
 | [Strata](https://stateform.vercel.app/styles/strata) | 半透明超椭圆薄片沿中轴层叠悬浮，在 2.5D 空间中随场强升降、错切、旋转并连续变形。 |
+| [Geodesic](https://stateform.vercel.app/styles/geodesic) | 3D 柏拉图多面体晶面沿各自法线径向呼吸，在外接球参照环内翻转、倾斜并随状态收合。 |
 
-在[画廊里切到「压缩」](https://stateform.vercel.app/?state=compacting)，可以同时看到 Iris 收小孔径、Nest 收紧层距、Flux 聚拢液滴、Strata 将悬浮薄片压紧成叠。把颜色拿掉，向内收拢的动作依然清楚。Stateform 默认继承文字颜色，用 React、TypeScript 和 SVG 绘制，无需额外的动画库。
+在[画廊里切到「压缩」](https://stateform.vercel.app/?state=compacting)，可以同时看到 Iris 收小孔径、Nest 收紧层距、Flux 聚拢液滴、Strata 将悬浮薄片压紧成叠、Geodesic 将 3D 晶面紧密收拢成核。把颜色拿掉，向内收拢的动作依然清楚。Stateform 默认继承文字颜色，用 React、TypeScript 和 SVG 绘制，无需额外的动画库。
 
 ## 设计语言
 
 Stateform 的全部造型与动效准则沉淀在 [DESIGN.md](DESIGN.md) 中：**几何决定什么保持不变，状态决定变化如何起止，光学与动力学工艺决定它是否鲜活。**
 
-- **同一数学场，连续可打断** — 十一种风格共享同一个 `[-1, 1]²` 能量、曲率与朝向场 `(e, rx, rot)`。在动作中途切换状态时，图形始终从当前姿态平滑转向，绝不跳回初始帧。
+- **同一数学场，连续可打断** — 十二种风格共享同一个 `[-1, 1]²` 能量、曲率与朝向场 `(e, rx, rot)`。在动作中途切换状态时，图形始终从当前姿态平滑转向，绝不跳回初始帧。
 - **物理与建筑原型，拒绝图表与具象符号** — 每种风格都在统一的 `100 × 100` 画布上构建独立的光学或建筑器物，避免退化为折线图、菜单杠，也不用对勾或叉号替代终态动效。
 - **单色墨水，多层光感** — 全程仅使用 `currentColor`，即便去掉透明度变化也能靠轮廓读懂状态，同时借由明暗梯度、受光渐变与细微参照线（`0.08–0.10`）营造单色下的空间层次。
 - **符合材质直觉的动力学** — 不做千篇一律的线性阻尼，而是为不同材质保留物理手感：`Hex` 的光学余光、`Isometric` 与 `Strata` 的下落重力、`Lattice` 与 `Prism` 的多通道错峰跟随，以及 `Orbit`、`Iris`、`Flux` 的速度积分制动。

@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Stateform
-description: One clock. A field of energy, curvature and orientation. Eleven geometric projections.
+description: One clock. A field of energy, curvature and orientation. Twelve geometric projections.
 colors:
   light:
     background: "#ffffff"
@@ -36,7 +36,7 @@ A satellite stays on its ellipse. A column keeps its foot. A drop joins another 
 
 ![Ten animated interpretations of thinking, with shifting facets, rising columns, orbiting points, and merging drops.](docs/assets/styles.gif)
 
-[01 Form & Craft](#01-form--craft) · [02 Engineering Axioms](#02-engineering-axioms) · [03 Time & Field](#03-time--field) · [04 States & Rhythm](#04-states--rhythm) · [05 The Eleven Geometries](#05-the-eleven-geometries) · [06 Exhibition](#06-exhibition) · [07 Admission](#07-admission)
+[01 Form & Craft](#01-form--craft) · [02 Engineering Axioms](#02-engineering-axioms) · [03 Time & Field](#03-time--field) · [04 States & Rhythm](#04-states--rhythm) · [05 The Twelve Geometries](#05-the-twelve-geometries) · [06 Exhibition](#06-exhibition) · [07 Admission](#07-admission)
 
 ## 01 Form & Craft
 
@@ -153,7 +153,7 @@ Every projection should preserve the distinguishing rhythm within each confusabl
 | Approval / asking / warning / error | Calm held plateau (`approval`), asymmetric open lift (`asking`), steady inward repeat (`warning`), double recoil with `0.62×` attenuation (`error`). |
 | Success / cancelled / paused | Outward bloom resting bright (`success`), edge-first recession resting low (`cancelled`), constant geometric stasis from entry (`paused`). |
 
-## 05 The Eleven Geometries
+## 05 The Twelve Geometries
 
 **One clock, one field, shared events.** The kernel owns phase, field evaluation, handoff, and shared semantic events (`compression`, `handoff`, `executionBeat`, `alignment`, plus `useRotation`). Each projection chooses its physical archetype, sample layout, structural constraints, optical layering, and material damping. When a projection needs an event that spatial averaging would erase (such as parity in `Signal` or compression lock in `Nest` and `Iris`), read the shared kernel helper rather than inventing an independent local rhythm.
 
@@ -170,12 +170,14 @@ Every projection should preserve the distinguishing rhythm within each confusabl
 | [Iris](registry/stateform/renderers/iris.tsx) | 5/6/8 (`6`) | **Camera aperture shutter.** Cyclic blade neighbors sharing an outer rim and uniform spiral seams → convex support distances, aperture drift, rim radius, spin. | Linear gradient fill, outer bezel hairline (`0.10`), stepped shingle tones (`facetTone`), and 8-pass support-cone projection guaranteeing convexity. |
 | [Flux](registry/stateform/renderers/flux.tsx) | 2/3/4 (`3`) | **Liquid metaball contour.** Ordered drop sources around a moving center → reach, drop radius, spin, iso-surface topology ($\sum (R_i / d_i)^4 = 1$). | Marching-squares contour smoothly fuses and splits drops with saddle disambiguation; bulk flow pairs with local surface tension. |
 | [Strata](registry/stateform/renderers/strata.tsx) | 3/4/5 (`4`) | **Floating architectural wafers.** Stacked translucent Lamé slabs along a vertical spine in bottom-to-top painter's order → elevation, scale, horizontal shear, exponent `n`, in-plane twist. | Diagonal gradient fill + beveled underside thickness + bright luminous rim; light leads mass (`1.55×`), gravity pulls falling wafers faster (`1.34×`), and a quiet `0.09` datum spine anchors stack compression. |
+| [Geodesic](registry/stateform/renderers/geodesic.tsx) | 8/12/20 (`12`) | **Articulated 3D Platonic shell.** Fixed unit polyhedron faces (octahedron, dodecahedron, icosahedron) moving strictly inside their convex Voronoi cones → radial lift, plate scale, 3D orientation (`pitch`, `yaw`, `roll`), bounded gaze drift. | Perspective projection + back-to-front painter's sorting around a recessed inner kernel; directional Lambertian shading + diagonal gradient on front plates, translucent back hemisphere, and a quiet `0.09` circumsphere bezel. |
 
 ### Key geometric invariants
 
 * **Orbit.** In each track's local coordinates (undoing group rotation), each satellite `(px, py)` stays on its ellipse: `(px / major)² + (py / minor)² = 1`.
 * **Iris.** For $N$ equally spaced blade normals, neighboring supports satisfy $r_{i-1} + r_{i+1} \ge 2 r_i \cos(2\pi / N)$ before constructing blade paths so seams stay disjoint across interruptions.
 * **Flux.** Source order is preserved around the moving center; contour loop count may change freely as drops fuse and separate.
+* **Geodesic.** Every plate vertex is placed by homothety $\mathbf{p}_{i,j} = r_i(\mathbf{c}_i + s_i(\mathbf{v}_{i,j} - \mathbf{c}_i))$ with $s_i \le 0.955$, keeping every plate strictly inside its own convex solid-angle cone so plates never interpenetrate in 3D across interruptions.
 
 ## 06 Exhibition
 

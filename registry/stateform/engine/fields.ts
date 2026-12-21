@@ -364,6 +364,16 @@ export const STATEFORM_VARIANT_METADATA: Record<StateformVariant, StateformVaria
     defaultDensity: 4,
     densityLabel: "Layers",
   },
+  geodesic: {
+    id: "geodesic",
+    name: "Geodesic",
+    zhName: "测地穹",
+    tagline: "Articulated 3D polyhedral plates tumble and breathe radially along their surface normals.",
+    geometry: "8 / 12 / 20-face 3D shell",
+    densityOptions: [8, 12, 20],
+    defaultDensity: 12,
+    densityLabel: "Faces",
+  },
 };
 
 export interface EvalFieldOptions {

@@ -6,8 +6,8 @@
     {
       "name": "stateform",
       "type": "registry:component",
-      "title": "Stateform (All 11 Geometries)",
-      "description": "Zero-dependency, rule-based morphing AI agent state animation engine with 23 canonical states and 11 geometries (Lattice, Prism, Nest, Mondrian, Hex, Isometric, Signal, Orbit, Iris, Flux, Strata).",
+      "title": "Stateform (All 12 Geometries)",
+      "description": "Zero-dependency, rule-based morphing AI agent state animation engine with 23 canonical states and 12 geometries (Lattice, Prism, Nest, Mondrian, Hex, Isometric, Signal, Orbit, Iris, Flux, Strata, Geodesic).",
       "files": [
         { "path": "registry/stateform/engine/types.ts", "type": "registry:lib", "target": "components/stateform/engine/types.ts" },
         { "path": "registry/stateform/engine/math.ts", "type": "registry:lib", "target": "components/stateform/engine/math.ts" },
@@ -25,6 +25,7 @@
         { "path": "registry/stateform/renderers/iris.tsx", "type": "registry:component", "target": "components/stateform/renderers/iris.tsx" },
         { "path": "registry/stateform/renderers/flux.tsx", "type": "registry:component", "target": "components/stateform/renderers/flux.tsx" },
         { "path": "registry/stateform/renderers/strata.tsx", "type": "registry:component", "target": "components/stateform/renderers/strata.tsx" },
+        { "path": "registry/stateform/renderers/geodesic.tsx", "type": "registry:component", "target": "components/stateform/renderers/geodesic.tsx" },
         { "path": "registry/stateform/stateform.tsx", "type": "registry:component", "target": "components/stateform/stateform.tsx" },
         { "path": "registry/stateform/stateform-badge.tsx", "type": "registry:component", "target": "components/stateform/stateform-badge.tsx" },
         { "path": "registry/stateform/index.ts", "type": "registry:lib", "target": "components/stateform/index.ts" }
@@ -174,6 +175,20 @@
         { "path": "registry/stateform/engine/use-clock.ts", "type": "registry:lib", "target": "components/stateform/engine/use-clock.ts" },
         { "path": "registry/stateform/engine/rotation.ts", "type": "registry:lib", "target": "components/stateform/engine/rotation.ts" },
         { "path": "registry/stateform/renderers/strata.tsx", "type": "registry:component", "target": "components/stateform/renderers/strata.tsx" }
+      ]
+    },
+    {
+      "name": "stateform-geodesic",
+      "type": "registry:component",
+      "title": "Stateform Geodesic",
+      "description": "Articulated 3D Platonic/geodesic polyhedral shell (8 / 12 / 20 faces) breathing radially along face normals with directional monochrome shading.",
+      "files": [
+        { "path": "registry/stateform/engine/types.ts", "type": "registry:lib", "target": "components/stateform/engine/types.ts" },
+        { "path": "registry/stateform/engine/math.ts", "type": "registry:lib", "target": "components/stateform/engine/math.ts" },
+        { "path": "registry/stateform/engine/fields.ts", "type": "registry:lib", "target": "components/stateform/engine/fields.ts" },
+        { "path": "registry/stateform/engine/use-clock.ts", "type": "registry:lib", "target": "components/stateform/engine/use-clock.ts" },
+        { "path": "registry/stateform/engine/rotation.ts", "type": "registry:lib", "target": "components/stateform/engine/rotation.ts" },
+        { "path": "registry/stateform/renderers/geodesic.tsx", "type": "registry:component", "target": "components/stateform/renderers/geodesic.tsx" }
       ]
     }
   ]

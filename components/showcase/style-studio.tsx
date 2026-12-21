@@ -30,6 +30,7 @@ const DESCRIPTIONS = {
   iris: "Interlocking aperture blades pivot around a ring, dilating, rippling and locking around a central void.",
   flux: "Liquid drops draw together, merge and drift apart.",
   strata: "Translucent superellipse wafers levitate, compress, shear and rotate along a central spine.",
+  geodesic: "Articulated 3D polyhedral plates tumble, tilt and breathe radially along their surface normals.",
 } satisfies Record<StateformVariant, string>;
 
 // Give slow gestures time to finish before advancing the showcase.

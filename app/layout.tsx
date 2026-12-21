@@ -7,7 +7,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "stateform — Animated AI agent states",
   description:
-    "Zero-dependency, rule-based morphing AI agent state animations across eleven geometries and 23 agent states. Built for React, TypeScript, Tailwind CSS, and shadcn.",
+    "Zero-dependency, rule-based morphing AI agent state animations across twelve geometries and 23 agent states. Built for React, TypeScript, Tailwind CSS, and shadcn.",
 };
 
 export default function RootLayout({
