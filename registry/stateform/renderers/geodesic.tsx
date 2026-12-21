@@ -327,7 +327,6 @@ export function StateformGeodesic({
   const tier = resolveTier(density);
   const gradId = useId();
   const bezelRef = useRef<SVGCircleElement>(null);
-  const coreRef = useRef<SVGCircleElement>(null);
   const rotate = useRotation(state, damping, 0.72);
 
   const faces = useMemo(() => buildPolyhedron(tier), [tier]);
@@ -354,8 +353,6 @@ export function StateformGeodesic({
     roll: 0.08,
     dx: 0,
     dy: 0,
-    coreR: 6.4,
-    coreOp: 0.45,
     bezelR: 45.2,
     bezelOp: 0.085,
   });
@@ -567,28 +564,6 @@ export function StateformGeodesic({
       if (bezelRef.current) {
         bezelRef.current.setAttribute("r", p.bezelR.toFixed(2));
         bezelRef.current.setAttribute("stroke-opacity", p.bezelOp.toFixed(3));
-      }
-
-      // Inner luminous core visible through seams as plates breathe outward.
-      const targetCoreR =
-        state === "compacting"
-          ? (5.4 + 4.4 * squeeze) * (0.88 + 0.12 * w)
-          : state === "paused"
-            ? 5.6 * (0.88 + 0.12 * w)
-            : (4.4 + 4.6 * centerE) * (0.88 + 0.12 * w);
-      const targetCoreOp =
-        state === "paused"
-          ? 0.24
-          : state === "cancelled"
-            ? 0.16 + 0.22 * centerE
-            : 0.26 + 0.56 * centerE;
-      p.coreR = damp(p.coreR, targetCoreR, damping * 1.15, dt);
-      p.coreOp = damp(p.coreOp, targetCoreOp, damping * 1.25, dt);
-      if (coreRef.current) {
-        coreRef.current.setAttribute("cx", p.dx.toFixed(2));
-        coreRef.current.setAttribute("cy", p.dy.toFixed(2));
-        coreRef.current.setAttribute("r", p.coreR.toFixed(2));
-        coreRef.current.setAttribute("opacity", p.coreOp.toFixed(3));
       }
 
       // Seam clearance & stroke budget scaled cleanly across sizes, weights, and tiers.
@@ -840,7 +815,7 @@ export function StateformGeodesic({
         strokeOpacity="0.085"
       />
 
-      {/* Back hemisphere plates (painter-ordered behind the inner core) */}
+      {/* Back hemisphere plates (painter-ordered) */}
       <g fill="currentColor" stroke="currentColor" strokeLinejoin="round">
         {backSlots.map((ref, i) => (
           <path
@@ -854,10 +829,7 @@ export function StateformGeodesic({
         ))}
       </g>
 
-      {/* Subtle luminous inner kernel glimpsed through seams as plates breathe */}
-      <circle ref={coreRef} cx="0" cy="0" r="6" fill="currentColor" opacity="0.4" />
-
-      {/* Front hemisphere plates (painter-ordered in front of the inner core) */}
+      {/* Front hemisphere plates (painter-ordered) */}
       <g fill={`url(#${gradId})`} stroke="currentColor" strokeLinejoin="round">
         {frontSlots.map((ref, i) => (
           <path
