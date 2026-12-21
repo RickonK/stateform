@@ -1,6 +1,6 @@
 # Stateform
 
-[English](README.md) · 简体中文 · [在线预览](https://stateform.vercel.app) · [工作流演示](https://stateform.vercel.app/workflows) · [设计与扩展指南](docs/design.md)
+[English](README.md) · 简体中文 · [在线预览](https://stateform.vercel.app) · [工作流演示](https://stateform.vercel.app/workflows)
 
 Stateform 是一套用几何变换表现 AI 智能体工作状态的 React 动效组件。每种风格从一条简单的几何规则出发，让同一个图形在 23 种状态之间连续变形。
 
@@ -16,15 +16,15 @@ $$
 
 当 $n = 1$ 时，四条直边围成菱形。随着 $n$ 增大，尖角逐渐变圆，直边向外鼓起。到 $n = 2$ 时，轮廓恰好是圆。继续增大 $n$，四边又慢慢变平，圆角方形浮现出来。
 
-![Nest 的五组实际指数：从记忆时的 1.08、上传时的 1.45，到待机时的 2、暂停时的 3.6 和压缩时的 5.6](docs/assets/nest.svg)
+![指数从 1.08 增至 5.6 再回落，Nest 的轮廓在菱形、圆和圆角方形之间连续变换。](docs/assets/nest.gif)
 
-上图采用五个状态的[目标指数](registry/stateform/engine/fields.ts)，固定了大小和朝向。试着在 Nest 里从记忆（Memory）切到压缩（Compacting），趁轮廓还没变方时切回待机（Idle）。曲线会从当下的弧度接着变圆。**这种连续变化的美，在于起点、终点和中途的每一帧，都能用同一个方程画出来。**
+动图让指数在五个状态的[目标值](registry/stateform/engine/fields.ts)之间往返，保持大小和朝向不变。试着在 Nest 里从记忆（Memory）切到压缩（Compacting），趁轮廓还没变方时切回待机（Idle）。曲线会从当下的弧度接着变圆。**这种连续变化的美，在于起点、终点和中途的每一帧，都能用同一个方程画出来。**
 
 ## 十种风格，十条几何规则
 
 下图里，十种风格都在表达「思考」。换一条几何规则，同样的起伏可以变成晶面上的明暗、柱体的高低，或液滴之间忽隐忽现的细颈。
 
-![十种风格在思考状态下的单色对照](docs/assets/styles.png)
+![十种风格同步演示「思考」：晶面明暗交错，柱体起伏，轨道上的点旋转，液滴聚合又分开。](docs/assets/styles.gif)
 
 | 风格 | 图形怎样变化 |
 | --- | --- |

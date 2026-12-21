@@ -1,6 +1,6 @@
 # Stateform
 
-English · [简体中文](README.zh-CN.md) · [Live gallery](https://stateform.vercel.app) · [Workflows](https://stateform.vercel.app/workflows) · [Design guide in Chinese](docs/design.md)
+English · [简体中文](README.zh-CN.md) · [Live gallery](https://stateform.vercel.app) · [Workflows](https://stateform.vercel.app/workflows)
 
 Stateform is a React collection of animated indicators for AI agents. Each style starts with one geometric rule. The same shape morphs continuously between 23 states.
 
@@ -16,15 +16,15 @@ $$
 
 At $n = 1$, four straight edges form a diamond. As $n$ increases, the corners soften and the edges bow outward. At $n = 2$, the curve is a perfect circle. Increase $n$ further and the sides flatten again, forming a rounded square.
 
-![Five Nest exponents: memory at 1.08, uploading at 1.45, idle at 2, paused at 3.6, and compacting at 5.6](docs/assets/nest.svg)
+![Nest morphs from a diamond through a circle to a rounded square as the exponent rises from 1.08 to 5.6, then reverses.](docs/assets/nest.gif)
 
-The diagram uses the [target exponents](registry/stateform/engine/fields.ts) for five states. Size and orientation stay fixed so you can see what the exponent does. In Nest, switch from Memory to Compacting. Switch to Idle before the corners finish forming. The curve starts rounding out from wherever you interrupted it. **The beauty of this transition is that one equation draws both endpoints and every frame in between.**
+The animation moves between the [target exponents](registry/stateform/engine/fields.ts) for five states. Size and orientation stay fixed so you can see what the exponent does. In Nest, switch from Memory to Compacting. Switch to Idle before the corners finish forming. The curve starts rounding out from wherever you interrupted it. **The beauty of this transition is that one equation draws both endpoints and every frame in between.**
 
 ## Ten styles, ten geometric rules
 
 All ten styles below show `thinking`. The same pulse travels across crystal facets, lifts a field of columns, or draws a thin neck between two drops.
 
-![Ten geometric interpretations of thinking in monochrome](docs/assets/styles.png)
+![Ten animated interpretations of thinking, with shifting facets, rising columns, orbiting points, and merging drops.](docs/assets/styles.gif)
 
 | Style | How the shape changes |
 | --- | --- |
